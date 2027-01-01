@@ -20,6 +20,14 @@ The patches also add things the DS games never had:
 
 You need your own US ROMs. You don't need the HD Trilogy.
 
+## Why keep the DS art?
+
+The DS sprites were made to be seen as pixels on a small screen. Fans who prefer them point to the shading: the rough gradients and hard shadows add depth to faces and hair. The 2019 HD Trilogy redrew the sprites with smooth lines and flatter color, and to some players they look glossy or traced.
+
+Manfred von Karma is the usual example. On DS he is menacing. In HD his face is too smooth for a man of 65, and his eyebrows get their own complaints. Iris comes up too, because the strands of her hair are easy to see on DS and blend together in HD.
+
+Plenty of players prefer the HD art, and it often depends on which version they played first. These patches are for people who like the DS art and want the newer script.
+
 ## Install
 
 1. Download the `.bps` file for your game from [Releases](../../releases).
