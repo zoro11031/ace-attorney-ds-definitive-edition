@@ -1,18 +1,18 @@
 # Ace Attorney DS: Definitive Edition
 
-Patches for the US versions of Phoenix Wright: Ace Attorney, Justice for All, and Trials and Tribulations on Nintendo DS.
+In the very first case of Phoenix Wright: Ace Attorney on DS, the judge asks the prosecutor about his "client". The HD Trilogy fixed that line and a whole lot of others, but it also replaced the pixel art.
 
-The revised script from the PC HD Trilogy is backported to all three games, in the dialogue, choices, topics, location names, and Court Record. The patches also add:
+Now you can have both. These patches put the HD Trilogy's script into the original DS versions of Phoenix Wright: Ace Attorney, Justice for All, and Trials and Tribulations. About 3,000 text boxes are different, and the sprites and music are exactly as you remember them.
 
-- Text speed settings, up to instant
-- Autoplay
-- A backlog of recent dialogue
-- Saving without quitting
-- Icons that show what you can examine and what you already have
-- Skipping text by holding B
-- An option to unlock every episode
+While the games were open on the operating table, they also got:
 
-The art and sound are still from the DS games.
+- Text speed up to instant, for your fifth playthrough
+- Autoplay, for when you'd rather sit back and watch
+- A backlog, for when you mash A past the one line that mattered
+- Saving that doesn't boot you to the title screen
+- Examine icons that show what you've already checked (yes, even the stepladder)
+- Hold B to fly through text you've already read
+- Every episode unlocked, if you want to go straight to your favorite
 
 <img src="docs/images/options.png" width="256" alt="Options screen"> <img src="docs/images/backlog.png" width="256" alt="Backlog on the bottom screen">
 
