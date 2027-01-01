@@ -212,4 +212,6 @@ Check [docs/arm9_qol_spec.md](docs/arm9_qol_spec.md) for a breakdown of the game
 
 ---
 
+The code in this repository is licensed under the [GPL-3.0](LICENSE). The license does not cover the games or their text and art.
+
 Ace Attorney belongs to Capcom. This is an unofficial fan project with no affiliation with them.
