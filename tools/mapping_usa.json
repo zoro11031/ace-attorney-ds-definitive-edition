@@ -1,0 +1,2561 @@
+{
+  "version": 1,
+  "region": "USA",
+  "description": "Verified mapping of USA DS mes_all.bin English scenario entries to HD Trilogy *_u.mdt files across AA1 (AGYE/GS1), JFA (A2GE/GS2), and T&T (YG3E/GS3).",
+  "games": {
+    "GS1": {
+      "game": "AA1",
+      "rom_code": "AGYE",
+      "rom_path": "Phoenix-Wright-DS-USA/Phoenix Wright - Ace Attorney (USA).nds",
+      "hd_scenario_dir": "Phoenix Wright Ace Attorney Trilogy/PWAAT_Data/StreamingAssets/GS1/scenario",
+      "mes_all_file_id": 1,
+      "mes_all_total_entries": 74,
+      "n_scenarios": 37,
+      "stride": 2,
+      "en_slots": [
+        1
+      ],
+      "hd_unused_mdt": [
+        "actionEditor_u.mdt"
+      ],
+      "scenarios": [
+        {
+          "scenario_index": 0,
+          "mes_all_entry_indices": [
+            0,
+            1
+          ],
+          "en_entry_indices": [
+            1
+          ],
+          "hd_file": "sc0_text_u.mdt",
+          "ds_n_msg": 116,
+          "hd_n_msg": 116,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9929,
+          "second_best_hd_file": "sc3_1_text_u.mdt",
+          "second_best_jaccard": 0.3471,
+          "aligned_messages": 116,
+          "changed_messages_alnum": 18,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 1,
+          "mes_all_entry_indices": [
+            2,
+            3
+          ],
+          "en_entry_indices": [
+            3
+          ],
+          "hd_file": "sc1_0_text_u.mdt",
+          "ds_n_msg": 151,
+          "hd_n_msg": 151,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9966,
+          "second_best_hd_file": "sc1_2_text_u.mdt",
+          "second_best_jaccard": 0.371,
+          "aligned_messages": 151,
+          "changed_messages_alnum": 8,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 2,
+          "mes_all_entry_indices": [
+            4,
+            5
+          ],
+          "en_entry_indices": [
+            5
+          ],
+          "hd_file": "sc1_1_text_u.mdt",
+          "ds_n_msg": 158,
+          "hd_n_msg": 158,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.986,
+          "second_best_hd_file": "sc1_3_text_u.mdt",
+          "second_best_jaccard": 0.377,
+          "aligned_messages": 158,
+          "changed_messages_alnum": 17,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 3,
+          "mes_all_entry_indices": [
+            6,
+            7
+          ],
+          "en_entry_indices": [
+            7
+          ],
+          "hd_file": "sc1_2_text_u.mdt",
+          "ds_n_msg": 203,
+          "hd_n_msg": 203,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9875,
+          "second_best_hd_file": "sc1_0_text_u.mdt",
+          "second_best_jaccard": 0.3704,
+          "aligned_messages": 203,
+          "changed_messages_alnum": 13,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 4,
+          "mes_all_entry_indices": [
+            8,
+            9
+          ],
+          "en_entry_indices": [
+            9
+          ],
+          "hd_file": "sc1_3_text_u.mdt",
+          "ds_n_msg": 110,
+          "hd_n_msg": 110,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.998,
+          "second_best_hd_file": "sc1_1_text_u.mdt",
+          "second_best_jaccard": 0.3781,
+          "aligned_messages": 110,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 5,
+          "mes_all_entry_indices": [
+            10,
+            11
+          ],
+          "en_entry_indices": [
+            11
+          ],
+          "hd_file": "sc2_0_text_u.mdt",
+          "ds_n_msg": 142,
+          "hd_n_msg": 142,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9941,
+          "second_best_hd_file": "sc2_2_text_u.mdt",
+          "second_best_jaccard": 0.4166,
+          "aligned_messages": 142,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 6,
+          "mes_all_entry_indices": [
+            12,
+            13
+          ],
+          "en_entry_indices": [
+            13
+          ],
+          "hd_file": "sc2_1_text_u.mdt",
+          "ds_n_msg": 98,
+          "hd_n_msg": 98,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.991,
+          "second_best_hd_file": "sc2_3_text_u.mdt",
+          "second_best_jaccard": 0.3713,
+          "aligned_messages": 98,
+          "changed_messages_alnum": 15,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 7,
+          "mes_all_entry_indices": [
+            14,
+            15
+          ],
+          "en_entry_indices": [
+            15
+          ],
+          "hd_file": "sc2_2_text_u.mdt",
+          "ds_n_msg": 242,
+          "hd_n_msg": 242,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9986,
+          "second_best_hd_file": "sc2_4_text_u.mdt",
+          "second_best_jaccard": 0.4441,
+          "aligned_messages": 242,
+          "changed_messages_alnum": 8,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 8,
+          "mes_all_entry_indices": [
+            16,
+            17
+          ],
+          "en_entry_indices": [
+            17
+          ],
+          "hd_file": "sc2_3_text_u.mdt",
+          "ds_n_msg": 132,
+          "hd_n_msg": 132,
+          "n_msg_match": true,
+          "jaccard_similarity": 1.0,
+          "second_best_hd_file": "sc2_5_text_u.mdt",
+          "second_best_jaccard": 0.3891,
+          "aligned_messages": 132,
+          "changed_messages_alnum": 5,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 9,
+          "mes_all_entry_indices": [
+            18,
+            19
+          ],
+          "en_entry_indices": [
+            19
+          ],
+          "hd_file": "sc2_4_text_u.mdt",
+          "ds_n_msg": 147,
+          "hd_n_msg": 147,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9936,
+          "second_best_hd_file": "sc2_2_text_u.mdt",
+          "second_best_jaccard": 0.4448,
+          "aligned_messages": 147,
+          "changed_messages_alnum": 7,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 10,
+          "mes_all_entry_indices": [
+            20,
+            21
+          ],
+          "en_entry_indices": [
+            21
+          ],
+          "hd_file": "sc2_5_text_u.mdt",
+          "ds_n_msg": 98,
+          "hd_n_msg": 98,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.998,
+          "second_best_hd_file": "sc2_3_text_u.mdt",
+          "second_best_jaccard": 0.3891,
+          "aligned_messages": 98,
+          "changed_messages_alnum": 6,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 11,
+          "mes_all_entry_indices": [
+            22,
+            23
+          ],
+          "en_entry_indices": [
+            23
+          ],
+          "hd_file": "sc3_0_text_u.mdt",
+          "ds_n_msg": 173,
+          "hd_n_msg": 173,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9931,
+          "second_best_hd_file": "sc3_2_text_u.mdt",
+          "second_best_jaccard": 0.4167,
+          "aligned_messages": 173,
+          "changed_messages_alnum": 22,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 12,
+          "mes_all_entry_indices": [
+            24,
+            25
+          ],
+          "en_entry_indices": [
+            25
+          ],
+          "hd_file": "sc3_1_text_u.mdt",
+          "ds_n_msg": 133,
+          "hd_n_msg": 133,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9938,
+          "second_best_hd_file": "sc3_3_text_u.mdt",
+          "second_best_jaccard": 0.4026,
+          "aligned_messages": 133,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 13,
+          "mes_all_entry_indices": [
+            26,
+            27
+          ],
+          "en_entry_indices": [
+            27
+          ],
+          "hd_file": "sc3_2_text_u.mdt",
+          "ds_n_msg": 236,
+          "hd_n_msg": 236,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9955,
+          "second_best_hd_file": "sc3_0_text_u.mdt",
+          "second_best_jaccard": 0.4143,
+          "aligned_messages": 236,
+          "changed_messages_alnum": 19,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 14,
+          "mes_all_entry_indices": [
+            28,
+            29
+          ],
+          "en_entry_indices": [
+            29
+          ],
+          "hd_file": "sc3_3_text_u.mdt",
+          "ds_n_msg": 103,
+          "hd_n_msg": 103,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.991,
+          "second_best_hd_file": "sc3_1_text_u.mdt",
+          "second_best_jaccard": 0.4029,
+          "aligned_messages": 103,
+          "changed_messages_alnum": 12,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 15,
+          "mes_all_entry_indices": [
+            30,
+            31
+          ],
+          "en_entry_indices": [
+            31
+          ],
+          "hd_file": "sc3_4_text_u.mdt",
+          "ds_n_msg": 108,
+          "hd_n_msg": 108,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9953,
+          "second_best_hd_file": "sc3_2_text_u.mdt",
+          "second_best_jaccard": 0.4,
+          "aligned_messages": 108,
+          "changed_messages_alnum": 10,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 16,
+          "mes_all_entry_indices": [
+            32,
+            33
+          ],
+          "en_entry_indices": [
+            33
+          ],
+          "hd_file": "sc3_5_text_u.mdt",
+          "ds_n_msg": 124,
+          "hd_n_msg": 124,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9836,
+          "second_best_hd_file": "sc3_3_text_u.mdt",
+          "second_best_jaccard": 0.3663,
+          "aligned_messages": 124,
+          "changed_messages_alnum": 23,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 17,
+          "mes_all_entry_indices": [
+            34,
+            35
+          ],
+          "en_entry_indices": [
+            35
+          ],
+          "hd_file": "sc4_0a_text_u.mdt",
+          "ds_n_msg": 72,
+          "hd_n_msg": 72,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9869,
+          "second_best_hd_file": "sc4_4b_text_u.mdt",
+          "second_best_jaccard": 0.3997,
+          "aligned_messages": 72,
+          "changed_messages_alnum": 13,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 18,
+          "mes_all_entry_indices": [
+            36,
+            37
+          ],
+          "en_entry_indices": [
+            37
+          ],
+          "hd_file": "sc4_0b_text_u.mdt",
+          "ds_n_msg": 166,
+          "hd_n_msg": 166,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9876,
+          "second_best_hd_file": "sc4_2a_text_u.mdt",
+          "second_best_jaccard": 0.3868,
+          "aligned_messages": 166,
+          "changed_messages_alnum": 18,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 19,
+          "mes_all_entry_indices": [
+            38,
+            39
+          ],
+          "en_entry_indices": [
+            39
+          ],
+          "hd_file": "sc4_1a_text_u.mdt",
+          "ds_n_msg": 45,
+          "hd_n_msg": 45,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9668,
+          "second_best_hd_file": "sc4_1b_text_u.mdt",
+          "second_best_jaccard": 0.3189,
+          "aligned_messages": 45,
+          "changed_messages_alnum": 13,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 20,
+          "mes_all_entry_indices": [
+            40,
+            41
+          ],
+          "en_entry_indices": [
+            41
+          ],
+          "hd_file": "sc4_1b_text_u.mdt",
+          "ds_n_msg": 72,
+          "hd_n_msg": 72,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9719,
+          "second_best_hd_file": "sc4_1a_text_u.mdt",
+          "second_best_jaccard": 0.3195,
+          "aligned_messages": 72,
+          "changed_messages_alnum": 20,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 21,
+          "mes_all_entry_indices": [
+            42,
+            43
+          ],
+          "en_entry_indices": [
+            43
+          ],
+          "hd_file": "sc4_1c_text_u.mdt",
+          "ds_n_msg": 47,
+          "hd_n_msg": 47,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9733,
+          "second_best_hd_file": "sc4_5b_text_u.mdt",
+          "second_best_jaccard": 0.3215,
+          "aligned_messages": 47,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 22,
+          "mes_all_entry_indices": [
+            44,
+            45
+          ],
+          "en_entry_indices": [
+            45
+          ],
+          "hd_file": "sc4_2a_text_u.mdt",
+          "ds_n_msg": 63,
+          "hd_n_msg": 63,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9703,
+          "second_best_hd_file": "sc4_4a_text_u.mdt",
+          "second_best_jaccard": 0.427,
+          "aligned_messages": 63,
+          "changed_messages_alnum": 18,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 23,
+          "mes_all_entry_indices": [
+            46,
+            47
+          ],
+          "en_entry_indices": [
+            47
+          ],
+          "hd_file": "sc4_2b_text_u.mdt",
+          "ds_n_msg": 113,
+          "hd_n_msg": 113,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9698,
+          "second_best_hd_file": "sc4_4b_text_u.mdt",
+          "second_best_jaccard": 0.4058,
+          "aligned_messages": 113,
+          "changed_messages_alnum": 19,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 24,
+          "mes_all_entry_indices": [
+            48,
+            49
+          ],
+          "en_entry_indices": [
+            49
+          ],
+          "hd_file": "sc4_2c_text_u.mdt",
+          "ds_n_msg": 220,
+          "hd_n_msg": 220,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9828,
+          "second_best_hd_file": "sc4_4c_text_u.mdt",
+          "second_best_jaccard": 0.3322,
+          "aligned_messages": 220,
+          "changed_messages_alnum": 20,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 25,
+          "mes_all_entry_indices": [
+            50,
+            51
+          ],
+          "en_entry_indices": [
+            51
+          ],
+          "hd_file": "sc4_3a_text_u.mdt",
+          "ds_n_msg": 61,
+          "hd_n_msg": 61,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9755,
+          "second_best_hd_file": "sc4_5b_text_u.mdt",
+          "second_best_jaccard": 0.3485,
+          "aligned_messages": 61,
+          "changed_messages_alnum": 21,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 26,
+          "mes_all_entry_indices": [
+            52,
+            53
+          ],
+          "en_entry_indices": [
+            53
+          ],
+          "hd_file": "sc4_3b_text_u.mdt",
+          "ds_n_msg": 61,
+          "hd_n_msg": 61,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9728,
+          "second_best_hd_file": "sc4_3a_text_u.mdt",
+          "second_best_jaccard": 0.3466,
+          "aligned_messages": 61,
+          "changed_messages_alnum": 15,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 27,
+          "mes_all_entry_indices": [
+            54,
+            55
+          ],
+          "en_entry_indices": [
+            55
+          ],
+          "hd_file": "sc4_3c_text_u.mdt",
+          "ds_n_msg": 13,
+          "hd_n_msg": 13,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9524,
+          "second_best_hd_file": "sc4_5b_text_u.mdt",
+          "second_best_jaccard": 0.3288,
+          "aligned_messages": 13,
+          "changed_messages_alnum": 6,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 28,
+          "mes_all_entry_indices": [
+            56,
+            57
+          ],
+          "en_entry_indices": [
+            57
+          ],
+          "hd_file": "sc4_4a_text_u.mdt",
+          "ds_n_msg": 71,
+          "hd_n_msg": 71,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9856,
+          "second_best_hd_file": "sc4_2a_text_u.mdt",
+          "second_best_jaccard": 0.4265,
+          "aligned_messages": 71,
+          "changed_messages_alnum": 16,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 29,
+          "mes_all_entry_indices": [
+            58,
+            59
+          ],
+          "en_entry_indices": [
+            59
+          ],
+          "hd_file": "sc4_4b_text_u.mdt",
+          "ds_n_msg": 110,
+          "hd_n_msg": 110,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9878,
+          "second_best_hd_file": "sc4_2b_text_u.mdt",
+          "second_best_jaccard": 0.4017,
+          "aligned_messages": 110,
+          "changed_messages_alnum": 15,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 30,
+          "mes_all_entry_indices": [
+            60,
+            61
+          ],
+          "en_entry_indices": [
+            61
+          ],
+          "hd_file": "sc4_4c_text_u.mdt",
+          "ds_n_msg": 192,
+          "hd_n_msg": 192,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9754,
+          "second_best_hd_file": "sc4_2b_text_u.mdt",
+          "second_best_jaccard": 0.3331,
+          "aligned_messages": 192,
+          "changed_messages_alnum": 24,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 31,
+          "mes_all_entry_indices": [
+            62,
+            63
+          ],
+          "en_entry_indices": [
+            63
+          ],
+          "hd_file": "sc4_5a_text_u.mdt",
+          "ds_n_msg": 74,
+          "hd_n_msg": 74,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9806,
+          "second_best_hd_file": "sc4_5c_text_u.mdt",
+          "second_best_jaccard": 0.3668,
+          "aligned_messages": 74,
+          "changed_messages_alnum": 18,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 32,
+          "mes_all_entry_indices": [
+            64,
+            65
+          ],
+          "en_entry_indices": [
+            65
+          ],
+          "hd_file": "sc4_5b_text_u.mdt",
+          "ds_n_msg": 63,
+          "hd_n_msg": 63,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9828,
+          "second_best_hd_file": "sc4_5c_text_u.mdt",
+          "second_best_jaccard": 0.3828,
+          "aligned_messages": 63,
+          "changed_messages_alnum": 18,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 33,
+          "mes_all_entry_indices": [
+            66,
+            67
+          ],
+          "en_entry_indices": [
+            67
+          ],
+          "hd_file": "sc4_5c_text_u.mdt",
+          "ds_n_msg": 73,
+          "hd_n_msg": 73,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9737,
+          "second_best_hd_file": "sc4_5b_text_u.mdt",
+          "second_best_jaccard": 0.3804,
+          "aligned_messages": 73,
+          "changed_messages_alnum": 17,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 34,
+          "mes_all_entry_indices": [
+            68,
+            69
+          ],
+          "en_entry_indices": [
+            69
+          ],
+          "hd_file": "sc4_5d_text_u.mdt",
+          "ds_n_msg": 9,
+          "hd_n_msg": 9,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9448,
+          "second_best_hd_file": "ev0_mes_u.mdt",
+          "second_best_jaccard": 0.2733,
+          "aligned_messages": 9,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 35,
+          "mes_all_entry_indices": [
+            70,
+            71
+          ],
+          "en_entry_indices": [
+            71
+          ],
+          "hd_file": "ev0_mes_u.mdt",
+          "ds_n_msg": 75,
+          "hd_n_msg": 75,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9841,
+          "second_best_hd_file": "sc4_1c_text_u.mdt",
+          "second_best_jaccard": 0.2946,
+          "aligned_messages": 75,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 36,
+          "mes_all_entry_indices": [
+            72,
+            73
+          ],
+          "en_entry_indices": [
+            73
+          ],
+          "hd_file": "sys_mes_u.mdt",
+          "ds_n_msg": 51,
+          "hd_n_msg": 52,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9732,
+          "second_best_hd_file": "sc4_5d_text_u.mdt",
+          "second_best_jaccard": 0.1354,
+          "aligned_messages": 51,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "missing_ds_msg",
+            "missing_hd_msg_index": 8,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  7
+                ],
+                "hd_range": [
+                  0,
+                  7
+                ]
+              },
+              {
+                "ds_range": [
+                  8,
+                  50
+                ],
+                "hd_range": [
+                  9,
+                  51
+                ]
+              }
+            ],
+            "note": "US AGYE sys_mes_u.mdt lacks HD msg 8 ('Saving... Do not turn the system off.'); DS 0..7 align 1:1 to HD 0..7 and DS 8..50 align 1:1 to HD 9..51."
+          }
+        }
+      ]
+    },
+    "GS2": {
+      "game": "JFA",
+      "rom_code": "A2GE",
+      "rom_path": "Phoenix-Wright-DS-USA/Phoenix Wright - Ace Attorney - Justice for All (USA).nds",
+      "hd_scenario_dir": "Phoenix Wright Ace Attorney Trilogy/PWAAT_Data/StreamingAssets/GS2/scenario",
+      "mes_all_file_id": 1,
+      "mes_all_total_entries": 46,
+      "n_scenarios": 23,
+      "stride": 2,
+      "en_slots": [
+        1
+      ],
+      "hd_unused_mdt": [
+        "actionEditor_u.mdt"
+      ],
+      "scenarios": [
+        {
+          "scenario_index": 0,
+          "mes_all_entry_indices": [
+            0,
+            1
+          ],
+          "en_entry_indices": [
+            1
+          ],
+          "hd_file": "sc0_0_text_u.mdt",
+          "ds_n_msg": 66,
+          "hd_n_msg": 66,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9864,
+          "second_best_hd_file": "sc0_1_text_u.mdt",
+          "second_best_jaccard": 0.3501,
+          "aligned_messages": 66,
+          "changed_messages_alnum": 17,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 1,
+          "mes_all_entry_indices": [
+            2,
+            3
+          ],
+          "en_entry_indices": [
+            3
+          ],
+          "hd_file": "sc0_1_text_u.mdt",
+          "ds_n_msg": 83,
+          "hd_n_msg": 83,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9876,
+          "second_best_hd_file": "sc0_0_text_u.mdt",
+          "second_best_jaccard": 0.3485,
+          "aligned_messages": 83,
+          "changed_messages_alnum": 21,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 2,
+          "mes_all_entry_indices": [
+            4,
+            5
+          ],
+          "en_entry_indices": [
+            5
+          ],
+          "hd_file": "sc1_0_text_u.mdt",
+          "ds_n_msg": 217,
+          "hd_n_msg": 217,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9903,
+          "second_best_hd_file": "sc1_2_text_u.mdt",
+          "second_best_jaccard": 0.4548,
+          "aligned_messages": 217,
+          "changed_messages_alnum": 30,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 3,
+          "mes_all_entry_indices": [
+            6,
+            7
+          ],
+          "en_entry_indices": [
+            7
+          ],
+          "hd_file": "sc1_1_0_text_u.mdt",
+          "ds_n_msg": 81,
+          "hd_n_msg": 81,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9791,
+          "second_best_hd_file": "sc1_1_1_text_u.mdt",
+          "second_best_jaccard": 0.376,
+          "aligned_messages": 81,
+          "changed_messages_alnum": 20,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 4,
+          "mes_all_entry_indices": [
+            8,
+            9
+          ],
+          "en_entry_indices": [
+            9
+          ],
+          "hd_file": "sc1_1_1_text_u.mdt",
+          "ds_n_msg": 104,
+          "hd_n_msg": 104,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9939,
+          "second_best_hd_file": "sc1_1_0_text_u.mdt",
+          "second_best_jaccard": 0.3757,
+          "aligned_messages": 104,
+          "changed_messages_alnum": 13,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 5,
+          "mes_all_entry_indices": [
+            10,
+            11
+          ],
+          "en_entry_indices": [
+            11
+          ],
+          "hd_file": "sc1_2_text_u.mdt",
+          "ds_n_msg": 240,
+          "hd_n_msg": 240,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9903,
+          "second_best_hd_file": "sc1_0_text_u.mdt",
+          "second_best_jaccard": 0.4574,
+          "aligned_messages": 240,
+          "changed_messages_alnum": 28,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 6,
+          "mes_all_entry_indices": [
+            12,
+            13
+          ],
+          "en_entry_indices": [
+            13
+          ],
+          "hd_file": "sc1_3_0_text_u.mdt",
+          "ds_n_msg": 152,
+          "hd_n_msg": 152,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9952,
+          "second_best_hd_file": "sc1_1_1_text_u.mdt",
+          "second_best_jaccard": 0.3716,
+          "aligned_messages": 152,
+          "changed_messages_alnum": 12,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 7,
+          "mes_all_entry_indices": [
+            14,
+            15
+          ],
+          "en_entry_indices": [
+            15
+          ],
+          "hd_file": "sc1_3_1_text_u.mdt",
+          "ds_n_msg": 73,
+          "hd_n_msg": 73,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9876,
+          "second_best_hd_file": "sc1_1_1_text_u.mdt",
+          "second_best_jaccard": 0.3302,
+          "aligned_messages": 73,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 8,
+          "mes_all_entry_indices": [
+            16,
+            17
+          ],
+          "en_entry_indices": [
+            17
+          ],
+          "hd_file": "sc2_0_text_u.mdt",
+          "ds_n_msg": 229,
+          "hd_n_msg": 229,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9854,
+          "second_best_hd_file": "sc2_2_text_u.mdt",
+          "second_best_jaccard": 0.5031,
+          "aligned_messages": 229,
+          "changed_messages_alnum": 33,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 9,
+          "mes_all_entry_indices": [
+            18,
+            19
+          ],
+          "en_entry_indices": [
+            19
+          ],
+          "hd_file": "sc2_1_0_text_u.mdt",
+          "ds_n_msg": 116,
+          "hd_n_msg": 116,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9907,
+          "second_best_hd_file": "sc2_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3643,
+          "aligned_messages": 116,
+          "changed_messages_alnum": 12,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 10,
+          "mes_all_entry_indices": [
+            20,
+            21
+          ],
+          "en_entry_indices": [
+            21
+          ],
+          "hd_file": "sc2_1_1_text_u.mdt",
+          "ds_n_msg": 61,
+          "hd_n_msg": 61,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9768,
+          "second_best_hd_file": "sc2_1_0_text_u.mdt",
+          "second_best_jaccard": 0.3606,
+          "aligned_messages": 61,
+          "changed_messages_alnum": 12,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 11,
+          "mes_all_entry_indices": [
+            22,
+            23
+          ],
+          "en_entry_indices": [
+            23
+          ],
+          "hd_file": "sc2_2_text_u.mdt",
+          "ds_n_msg": 230,
+          "hd_n_msg": 230,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9829,
+          "second_best_hd_file": "sc2_0_text_u.mdt",
+          "second_best_jaccard": 0.5051,
+          "aligned_messages": 230,
+          "changed_messages_alnum": 42,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 12,
+          "mes_all_entry_indices": [
+            24,
+            25
+          ],
+          "en_entry_indices": [
+            25
+          ],
+          "hd_file": "sc2_3_0_text_u.mdt",
+          "ds_n_msg": 77,
+          "hd_n_msg": 77,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9812,
+          "second_best_hd_file": "sc2_3_1_text_u.mdt",
+          "second_best_jaccard": 0.3771,
+          "aligned_messages": 77,
+          "changed_messages_alnum": 23,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 13,
+          "mes_all_entry_indices": [
+            26,
+            27
+          ],
+          "en_entry_indices": [
+            27
+          ],
+          "hd_file": "sc2_3_1_text_u.mdt",
+          "ds_n_msg": 83,
+          "hd_n_msg": 83,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9329,
+          "second_best_hd_file": "sc2_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3771,
+          "aligned_messages": 83,
+          "changed_messages_alnum": 26,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 14,
+          "mes_all_entry_indices": [
+            28,
+            29
+          ],
+          "en_entry_indices": [
+            29
+          ],
+          "hd_file": "sc3_0_0_text_u.mdt",
+          "ds_n_msg": 104,
+          "hd_n_msg": 104,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9804,
+          "second_best_hd_file": "sc3_0_1_text_u.mdt",
+          "second_best_jaccard": 0.3849,
+          "aligned_messages": 104,
+          "changed_messages_alnum": 21,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 15,
+          "mes_all_entry_indices": [
+            30,
+            31
+          ],
+          "en_entry_indices": [
+            31
+          ],
+          "hd_file": "sc3_0_1_text_u.mdt",
+          "ds_n_msg": 232,
+          "hd_n_msg": 232,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9758,
+          "second_best_hd_file": "sc3_2_1_text_u.mdt",
+          "second_best_jaccard": 0.4297,
+          "aligned_messages": 232,
+          "changed_messages_alnum": 36,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 16,
+          "mes_all_entry_indices": [
+            32,
+            33
+          ],
+          "en_entry_indices": [
+            33
+          ],
+          "hd_file": "sc3_1_0_text_u.mdt",
+          "ds_n_msg": 143,
+          "hd_n_msg": 143,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9799,
+          "second_best_hd_file": "sc3_1_1_text_u.mdt",
+          "second_best_jaccard": 0.3641,
+          "aligned_messages": 143,
+          "changed_messages_alnum": 28,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 17,
+          "mes_all_entry_indices": [
+            34,
+            35
+          ],
+          "en_entry_indices": [
+            35
+          ],
+          "hd_file": "sc3_1_1_text_u.mdt",
+          "ds_n_msg": 125,
+          "hd_n_msg": 125,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9903,
+          "second_best_hd_file": "sc3_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3694,
+          "aligned_messages": 125,
+          "changed_messages_alnum": 12,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 18,
+          "mes_all_entry_indices": [
+            36,
+            37
+          ],
+          "en_entry_indices": [
+            37
+          ],
+          "hd_file": "sc3_2_0_text_u.mdt",
+          "ds_n_msg": 186,
+          "hd_n_msg": 186,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9861,
+          "second_best_hd_file": "sc3_2_1_text_u.mdt",
+          "second_best_jaccard": 0.4521,
+          "aligned_messages": 186,
+          "changed_messages_alnum": 18,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 19,
+          "mes_all_entry_indices": [
+            38,
+            39
+          ],
+          "en_entry_indices": [
+            39
+          ],
+          "hd_file": "sc3_2_1_text_u.mdt",
+          "ds_n_msg": 256,
+          "hd_n_msg": 256,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9952,
+          "second_best_hd_file": "sc3_2_0_text_u.mdt",
+          "second_best_jaccard": 0.4519,
+          "aligned_messages": 256,
+          "changed_messages_alnum": 19,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 20,
+          "mes_all_entry_indices": [
+            40,
+            41
+          ],
+          "en_entry_indices": [
+            41
+          ],
+          "hd_file": "sc3_3_0_text_u.mdt",
+          "ds_n_msg": 131,
+          "hd_n_msg": 131,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9964,
+          "second_best_hd_file": "sc3_1_1_text_u.mdt",
+          "second_best_jaccard": 0.369,
+          "aligned_messages": 131,
+          "changed_messages_alnum": 12,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 21,
+          "mes_all_entry_indices": [
+            42,
+            43
+          ],
+          "en_entry_indices": [
+            43
+          ],
+          "hd_file": "sc3_3_1_text_u.mdt",
+          "ds_n_msg": 149,
+          "hd_n_msg": 149,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9902,
+          "second_best_hd_file": "sc3_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3693,
+          "aligned_messages": 149,
+          "changed_messages_alnum": 19,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 22,
+          "mes_all_entry_indices": [
+            44,
+            45
+          ],
+          "en_entry_indices": [
+            45
+          ],
+          "hd_file": "sys_mes_u.mdt",
+          "ds_n_msg": 38,
+          "hd_n_msg": 38,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9786,
+          "second_best_hd_file": "sc0_0_text_u.mdt",
+          "second_best_jaccard": 0.1047,
+          "aligned_messages": 38,
+          "changed_messages_alnum": 1,
+          "alignment": {
+            "type": "1:1"
+          }
+        }
+      ]
+    },
+    "GS3": {
+      "game": "T&T",
+      "rom_code": "YG3E",
+      "rom_path": "Phoenix-Wright-DS-USA/Phoenix Wright - Ace Attorney - Trials and Tribulations (USA).nds",
+      "hd_scenario_dir": "Phoenix Wright Ace Attorney Trilogy/PWAAT_Data/StreamingAssets/GS3/scenario",
+      "mes_all_file_id": 1,
+      "mes_all_total_entries": 86,
+      "n_scenarios": 43,
+      "stride": 2,
+      "en_slots": [
+        1
+      ],
+      "hd_unused_mdt": [
+        "actionEditor_u.mdt"
+      ],
+      "scenarios": [
+        {
+          "scenario_index": 0,
+          "mes_all_entry_indices": [
+            0,
+            1
+          ],
+          "en_entry_indices": [
+            1
+          ],
+          "hd_file": "sc0_0_text_u.mdt",
+          "ds_n_msg": 83,
+          "hd_n_msg": 83,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9864,
+          "second_best_hd_file": "sc0_1_text_u.mdt",
+          "second_best_jaccard": 0.3835,
+          "aligned_messages": 83,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 1,
+          "mes_all_entry_indices": [
+            2,
+            3
+          ],
+          "en_entry_indices": [
+            3
+          ],
+          "hd_file": "sc0_1_text_u.mdt",
+          "ds_n_msg": 98,
+          "hd_n_msg": 98,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9978,
+          "second_best_hd_file": "sc0_0_text_u.mdt",
+          "second_best_jaccard": 0.383,
+          "aligned_messages": 98,
+          "changed_messages_alnum": 3,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 2,
+          "mes_all_entry_indices": [
+            4,
+            5
+          ],
+          "en_entry_indices": [
+            5
+          ],
+          "hd_file": "sc0_1b_text_u.mdt",
+          "ds_n_msg": 98,
+          "hd_n_msg": 6,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9667,
+          "second_best_hd_file": "sc0_0_text_u.mdt",
+          "second_best_jaccard": 0.3089,
+          "aligned_messages": 6,
+          "changed_messages_alnum": 3,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 1,
+            "parent_hd_file": "sc0_1_text_u.mdt",
+            "parent_ds_n_msg": 98,
+            "stale_tail_range": [
+              6,
+              97
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  5
+                ],
+                "hd_range": [
+                  0,
+                  5
+                ]
+              }
+            ],
+            "note": "DS table length (98) equals parent sc0_1_text_u.mdt; offsets [6..97] match parent verbatim. Message 5 ends at EOF (38282), not ds_offs[6]."
+          }
+        },
+        {
+          "scenario_index": 3,
+          "mes_all_entry_indices": [
+            6,
+            7
+          ],
+          "en_entry_indices": [
+            7
+          ],
+          "hd_file": "sc1_0_text_u.mdt",
+          "ds_n_msg": 117,
+          "hd_n_msg": 117,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9965,
+          "second_best_hd_file": "sc1_2_text_u.mdt",
+          "second_best_jaccard": 0.454,
+          "aligned_messages": 117,
+          "changed_messages_alnum": 8,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 4,
+          "mes_all_entry_indices": [
+            8,
+            9
+          ],
+          "en_entry_indices": [
+            9
+          ],
+          "hd_file": "sc1_0b_text_u.mdt",
+          "ds_n_msg": 251,
+          "hd_n_msg": 251,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9982,
+          "second_best_hd_file": "sc1_2c_text_u.mdt",
+          "second_best_jaccard": 0.3669,
+          "aligned_messages": 251,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 5,
+          "mes_all_entry_indices": [
+            10,
+            11
+          ],
+          "en_entry_indices": [
+            11
+          ],
+          "hd_file": "sc1_1_text_u.mdt",
+          "ds_n_msg": 77,
+          "hd_n_msg": 77,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.997,
+          "second_best_hd_file": "sc1_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3378,
+          "aligned_messages": 77,
+          "changed_messages_alnum": 5,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 6,
+          "mes_all_entry_indices": [
+            12,
+            13
+          ],
+          "en_entry_indices": [
+            13
+          ],
+          "hd_file": "sc1_1b_text_u.mdt",
+          "ds_n_msg": 77,
+          "hd_n_msg": 32,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9893,
+          "second_best_hd_file": "sc1_3_1b_text_u.mdt",
+          "second_best_jaccard": 0.3748,
+          "aligned_messages": 32,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 5,
+            "parent_hd_file": "sc1_1_text_u.mdt",
+            "parent_ds_n_msg": 77,
+            "stale_tail_range": [
+              32,
+              76
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  31
+                ],
+                "hd_range": [
+                  0,
+                  31
+                ]
+              }
+            ],
+            "note": "DS table length (77) equals parent sc1_1_text_u.mdt; offsets [32..76] match parent verbatim. Message 31 ends at EOF (70978), not ds_offs[32]."
+          }
+        },
+        {
+          "scenario_index": 7,
+          "mes_all_entry_indices": [
+            14,
+            15
+          ],
+          "en_entry_indices": [
+            15
+          ],
+          "hd_file": "sc1_2_text_u.mdt",
+          "ds_n_msg": 100,
+          "hd_n_msg": 100,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9978,
+          "second_best_hd_file": "sc1_0_text_u.mdt",
+          "second_best_jaccard": 0.4547,
+          "aligned_messages": 100,
+          "changed_messages_alnum": 7,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 8,
+          "mes_all_entry_indices": [
+            16,
+            17
+          ],
+          "en_entry_indices": [
+            17
+          ],
+          "hd_file": "sc1_2b_text_u.mdt",
+          "ds_n_msg": 190,
+          "hd_n_msg": 190,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9984,
+          "second_best_hd_file": "sc1_0_text_u.mdt",
+          "second_best_jaccard": 0.3432,
+          "aligned_messages": 190,
+          "changed_messages_alnum": 6,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 9,
+          "mes_all_entry_indices": [
+            18,
+            19
+          ],
+          "en_entry_indices": [
+            19
+          ],
+          "hd_file": "sc1_2c_text_u.mdt",
+          "ds_n_msg": 256,
+          "hd_n_msg": 256,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9965,
+          "second_best_hd_file": "sc1_0b_text_u.mdt",
+          "second_best_jaccard": 0.3658,
+          "aligned_messages": 256,
+          "changed_messages_alnum": 7,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 10,
+          "mes_all_entry_indices": [
+            20,
+            21
+          ],
+          "en_entry_indices": [
+            21
+          ],
+          "hd_file": "sc1_3_0_text_u.mdt",
+          "ds_n_msg": 66,
+          "hd_n_msg": 66,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9972,
+          "second_best_hd_file": "sc1_3_1_text_u.mdt",
+          "second_best_jaccard": 0.3748,
+          "aligned_messages": 66,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 11,
+          "mes_all_entry_indices": [
+            22,
+            23
+          ],
+          "en_entry_indices": [
+            23
+          ],
+          "hd_file": "sc1_3_1_text_u.mdt",
+          "ds_n_msg": 73,
+          "hd_n_msg": 73,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9964,
+          "second_best_hd_file": "sc1_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3734,
+          "aligned_messages": 73,
+          "changed_messages_alnum": 6,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 12,
+          "mes_all_entry_indices": [
+            24,
+            25
+          ],
+          "en_entry_indices": [
+            25
+          ],
+          "hd_file": "sc1_3_1b_text_u.mdt",
+          "ds_n_msg": 73,
+          "hd_n_msg": 22,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9687,
+          "second_best_hd_file": "sc1_1b_text_u.mdt",
+          "second_best_jaccard": 0.3707,
+          "aligned_messages": 22,
+          "changed_messages_alnum": 5,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 11,
+            "parent_hd_file": "sc1_3_1_text_u.mdt",
+            "parent_ds_n_msg": 73,
+            "stale_tail_range": [
+              22,
+              72
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  21
+                ],
+                "hd_range": [
+                  0,
+                  21
+                ]
+              }
+            ],
+            "note": "DS table length (73) equals parent sc1_3_1_text_u.mdt; offsets [22..72] match parent verbatim. Message 21 ends at EOF (63184), not ds_offs[22]."
+          }
+        },
+        {
+          "scenario_index": 13,
+          "mes_all_entry_indices": [
+            26,
+            27
+          ],
+          "en_entry_indices": [
+            27
+          ],
+          "hd_file": "sc2_0_text_u.mdt",
+          "ds_n_msg": 79,
+          "hd_n_msg": 79,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9984,
+          "second_best_hd_file": "sc2_2_text_u.mdt",
+          "second_best_jaccard": 0.3783,
+          "aligned_messages": 79,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 14,
+          "mes_all_entry_indices": [
+            28,
+            29
+          ],
+          "en_entry_indices": [
+            29
+          ],
+          "hd_file": "sc2_0b_text_u.mdt",
+          "ds_n_msg": 215,
+          "hd_n_msg": 215,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9967,
+          "second_best_hd_file": "sc2_2b_text_u.mdt",
+          "second_best_jaccard": 0.402,
+          "aligned_messages": 215,
+          "changed_messages_alnum": 16,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 15,
+          "mes_all_entry_indices": [
+            30,
+            31
+          ],
+          "en_entry_indices": [
+            31
+          ],
+          "hd_file": "sc2_1_text_u.mdt",
+          "ds_n_msg": 88,
+          "hd_n_msg": 88,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9954,
+          "second_best_hd_file": "sc2_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3508,
+          "aligned_messages": 88,
+          "changed_messages_alnum": 5,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 16,
+          "mes_all_entry_indices": [
+            32,
+            33
+          ],
+          "en_entry_indices": [
+            33
+          ],
+          "hd_file": "sc2_1b_text_u.mdt",
+          "ds_n_msg": 88,
+          "hd_n_msg": 23,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9985,
+          "second_best_hd_file": "sc2_1_text_u.mdt",
+          "second_best_jaccard": 0.2812,
+          "aligned_messages": 23,
+          "changed_messages_alnum": 3,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 15,
+            "parent_hd_file": "sc2_1_text_u.mdt",
+            "parent_ds_n_msg": 88,
+            "stale_tail_range": [
+              23,
+              87
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  22
+                ],
+                "hd_range": [
+                  0,
+                  22
+                ]
+              }
+            ],
+            "note": "DS table length (88) equals parent sc2_1_text_u.mdt; offsets [23..87] match parent verbatim. Message 22 ends at EOF (45142), not ds_offs[23]."
+          }
+        },
+        {
+          "scenario_index": 17,
+          "mes_all_entry_indices": [
+            34,
+            35
+          ],
+          "en_entry_indices": [
+            35
+          ],
+          "hd_file": "sc2_2_text_u.mdt",
+          "ds_n_msg": 93,
+          "hd_n_msg": 93,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.993,
+          "second_best_hd_file": "sc2_0_text_u.mdt",
+          "second_best_jaccard": 0.3774,
+          "aligned_messages": 93,
+          "changed_messages_alnum": 14,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 18,
+          "mes_all_entry_indices": [
+            36,
+            37
+          ],
+          "en_entry_indices": [
+            37
+          ],
+          "hd_file": "sc2_2b_text_u.mdt",
+          "ds_n_msg": 191,
+          "hd_n_msg": 191,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9914,
+          "second_best_hd_file": "sc2_0b_text_u.mdt",
+          "second_best_jaccard": 0.4027,
+          "aligned_messages": 191,
+          "changed_messages_alnum": 13,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 19,
+          "mes_all_entry_indices": [
+            38,
+            39
+          ],
+          "en_entry_indices": [
+            39
+          ],
+          "hd_file": "sc2_2c_text_u.mdt",
+          "ds_n_msg": 246,
+          "hd_n_msg": 246,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9982,
+          "second_best_hd_file": "sc2_0b_text_u.mdt",
+          "second_best_jaccard": 0.3189,
+          "aligned_messages": 246,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 20,
+          "mes_all_entry_indices": [
+            40,
+            41
+          ],
+          "en_entry_indices": [
+            41
+          ],
+          "hd_file": "sc2_3_0_text_u.mdt",
+          "ds_n_msg": 98,
+          "hd_n_msg": 98,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9985,
+          "second_best_hd_file": "sc2_1_text_u.mdt",
+          "second_best_jaccard": 0.3525,
+          "aligned_messages": 98,
+          "changed_messages_alnum": 5,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 21,
+          "mes_all_entry_indices": [
+            42,
+            43
+          ],
+          "en_entry_indices": [
+            43
+          ],
+          "hd_file": "sc2_3_1_text_u.mdt",
+          "ds_n_msg": 97,
+          "hd_n_msg": 97,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9934,
+          "second_best_hd_file": "sc2_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3305,
+          "aligned_messages": 97,
+          "changed_messages_alnum": 8,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 22,
+          "mes_all_entry_indices": [
+            44,
+            45
+          ],
+          "en_entry_indices": [
+            45
+          ],
+          "hd_file": "sc2_3_1b_text_u.mdt",
+          "ds_n_msg": 97,
+          "hd_n_msg": 15,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9769,
+          "second_best_hd_file": "sc1_3_1b_text_u.mdt",
+          "second_best_jaccard": 0.2965,
+          "aligned_messages": 15,
+          "changed_messages_alnum": 3,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 21,
+            "parent_hd_file": "sc2_3_1_text_u.mdt",
+            "parent_ds_n_msg": 97,
+            "stale_tail_range": [
+              15,
+              96
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  14
+                ],
+                "hd_range": [
+                  0,
+                  14
+                ]
+              }
+            ],
+            "note": "DS table length (97) equals parent sc2_3_1_text_u.mdt; offsets [15..96] match parent verbatim. Message 14 ends at EOF (45026), not ds_offs[15]."
+          }
+        },
+        {
+          "scenario_index": 23,
+          "mes_all_entry_indices": [
+            46,
+            47
+          ],
+          "en_entry_indices": [
+            47
+          ],
+          "hd_file": "sc3_0_0_text_u.mdt",
+          "ds_n_msg": 71,
+          "hd_n_msg": 71,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9959,
+          "second_best_hd_file": "sc3_0_0b_text_u.mdt",
+          "second_best_jaccard": 0.3764,
+          "aligned_messages": 71,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 24,
+          "mes_all_entry_indices": [
+            48,
+            49
+          ],
+          "en_entry_indices": [
+            49
+          ],
+          "hd_file": "sc3_0_0b_text_u.mdt",
+          "ds_n_msg": 71,
+          "hd_n_msg": 58,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9887,
+          "second_best_hd_file": "sc3_0_0_text_u.mdt",
+          "second_best_jaccard": 0.3755,
+          "aligned_messages": 58,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 23,
+            "parent_hd_file": "sc3_0_0_text_u.mdt",
+            "parent_ds_n_msg": 71,
+            "stale_tail_range": [
+              58,
+              70
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  57
+                ],
+                "hd_range": [
+                  0,
+                  57
+                ]
+              }
+            ],
+            "note": "DS table length (71) equals parent sc3_0_0_text_u.mdt; offsets [58..70] match parent verbatim. Message 57 ends at EOF (63386), not ds_offs[58]."
+          }
+        },
+        {
+          "scenario_index": 25,
+          "mes_all_entry_indices": [
+            50,
+            51
+          ],
+          "en_entry_indices": [
+            51
+          ],
+          "hd_file": "sc3_0_1_text_u.mdt",
+          "ds_n_msg": 60,
+          "hd_n_msg": 60,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9963,
+          "second_best_hd_file": "sc3_0_0_text_u.mdt",
+          "second_best_jaccard": 0.3565,
+          "aligned_messages": 60,
+          "changed_messages_alnum": 3,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 26,
+          "mes_all_entry_indices": [
+            52,
+            53
+          ],
+          "en_entry_indices": [
+            53
+          ],
+          "hd_file": "sc3_0_1b_text_u.mdt",
+          "ds_n_msg": 60,
+          "hd_n_msg": 31,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.996,
+          "second_best_hd_file": "sc3_0_0b_text_u.mdt",
+          "second_best_jaccard": 0.3452,
+          "aligned_messages": 31,
+          "changed_messages_alnum": 1,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 25,
+            "parent_hd_file": "sc3_0_1_text_u.mdt",
+            "parent_ds_n_msg": 60,
+            "stale_tail_range": [
+              31,
+              59
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  30
+                ],
+                "hd_range": [
+                  0,
+                  30
+                ]
+              }
+            ],
+            "note": "DS table length (60) equals parent sc3_0_1_text_u.mdt; offsets [31..59] match parent verbatim. Message 30 ends at EOF (59636), not ds_offs[31]."
+          }
+        },
+        {
+          "scenario_index": 27,
+          "mes_all_entry_indices": [
+            54,
+            55
+          ],
+          "en_entry_indices": [
+            55
+          ],
+          "hd_file": "sc4_0_0_text_u.mdt",
+          "ds_n_msg": 65,
+          "hd_n_msg": 65,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.993,
+          "second_best_hd_file": "sc4_2_0_text_u.mdt",
+          "second_best_jaccard": 0.3444,
+          "aligned_messages": 65,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 28,
+          "mes_all_entry_indices": [
+            56,
+            57
+          ],
+          "en_entry_indices": [
+            57
+          ],
+          "hd_file": "sc4_0_1_text_u.mdt",
+          "ds_n_msg": 90,
+          "hd_n_msg": 90,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9925,
+          "second_best_hd_file": "sc4_0_1b_text_u.mdt",
+          "second_best_jaccard": 0.3487,
+          "aligned_messages": 90,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 29,
+          "mes_all_entry_indices": [
+            58,
+            59
+          ],
+          "en_entry_indices": [
+            59
+          ],
+          "hd_file": "sc4_0_1b_text_u.mdt",
+          "ds_n_msg": 154,
+          "hd_n_msg": 154,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9781,
+          "second_best_hd_file": "sc4_2_0_text_u.mdt",
+          "second_best_jaccard": 0.3546,
+          "aligned_messages": 154,
+          "changed_messages_alnum": 10,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 30,
+          "mes_all_entry_indices": [
+            60,
+            61
+          ],
+          "en_entry_indices": [
+            61
+          ],
+          "hd_file": "sc4_1_0_text_u.mdt",
+          "ds_n_msg": 97,
+          "hd_n_msg": 97,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9949,
+          "second_best_hd_file": "sc4_1_1_text_u.mdt",
+          "second_best_jaccard": 0.3571,
+          "aligned_messages": 97,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 31,
+          "mes_all_entry_indices": [
+            62,
+            63
+          ],
+          "en_entry_indices": [
+            63
+          ],
+          "hd_file": "sc4_1_1_text_u.mdt",
+          "ds_n_msg": 81,
+          "hd_n_msg": 81,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9784,
+          "second_best_hd_file": "sc4_1_0_text_u.mdt",
+          "second_best_jaccard": 0.3589,
+          "aligned_messages": 81,
+          "changed_messages_alnum": 15,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 32,
+          "mes_all_entry_indices": [
+            64,
+            65
+          ],
+          "en_entry_indices": [
+            65
+          ],
+          "hd_file": "sc4_2_0_text_u.mdt",
+          "ds_n_msg": 76,
+          "hd_n_msg": 76,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9897,
+          "second_best_hd_file": "sc4_2_1b_text_u.mdt",
+          "second_best_jaccard": 0.4488,
+          "aligned_messages": 76,
+          "changed_messages_alnum": 11,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 33,
+          "mes_all_entry_indices": [
+            66,
+            67
+          ],
+          "en_entry_indices": [
+            67
+          ],
+          "hd_file": "sc4_2_0b_text_u.mdt",
+          "ds_n_msg": 138,
+          "hd_n_msg": 138,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9905,
+          "second_best_hd_file": "sc4_2_1b_text_u.mdt",
+          "second_best_jaccard": 0.3872,
+          "aligned_messages": 138,
+          "changed_messages_alnum": 8,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 34,
+          "mes_all_entry_indices": [
+            68,
+            69
+          ],
+          "en_entry_indices": [
+            69
+          ],
+          "hd_file": "sc4_2_1_text_u.mdt",
+          "ds_n_msg": 69,
+          "hd_n_msg": 69,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9937,
+          "second_best_hd_file": "sc4_2_0b_text_u.mdt",
+          "second_best_jaccard": 0.3778,
+          "aligned_messages": 69,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 35,
+          "mes_all_entry_indices": [
+            70,
+            71
+          ],
+          "en_entry_indices": [
+            71
+          ],
+          "hd_file": "sc4_2_1b_text_u.mdt",
+          "ds_n_msg": 230,
+          "hd_n_msg": 230,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9941,
+          "second_best_hd_file": "sc4_2_0_text_u.mdt",
+          "second_best_jaccard": 0.4482,
+          "aligned_messages": 230,
+          "changed_messages_alnum": 14,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 36,
+          "mes_all_entry_indices": [
+            72,
+            73
+          ],
+          "en_entry_indices": [
+            73
+          ],
+          "hd_file": "sc4_3_0_text_u.mdt",
+          "ds_n_msg": 66,
+          "hd_n_msg": 66,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9974,
+          "second_best_hd_file": "sc4_3_2_text_u.mdt",
+          "second_best_jaccard": 0.3887,
+          "aligned_messages": 66,
+          "changed_messages_alnum": 4,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 37,
+          "mes_all_entry_indices": [
+            74,
+            75
+          ],
+          "en_entry_indices": [
+            75
+          ],
+          "hd_file": "sc4_3_0b_text_u.mdt",
+          "ds_n_msg": 66,
+          "hd_n_msg": 49,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.994,
+          "second_best_hd_file": "sc4_3_1_text_u.mdt",
+          "second_best_jaccard": 0.3405,
+          "aligned_messages": 49,
+          "changed_messages_alnum": 7,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 36,
+            "parent_hd_file": "sc4_3_0_text_u.mdt",
+            "parent_ds_n_msg": 66,
+            "stale_tail_range": [
+              49,
+              65
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  48
+                ],
+                "hd_range": [
+                  0,
+                  48
+                ]
+              }
+            ],
+            "note": "DS table length (66) equals parent sc4_3_0_text_u.mdt; offsets [49..65] match parent verbatim. Message 48 ends at EOF (89502), not ds_offs[49]."
+          }
+        },
+        {
+          "scenario_index": 38,
+          "mes_all_entry_indices": [
+            76,
+            77
+          ],
+          "en_entry_indices": [
+            77
+          ],
+          "hd_file": "sc4_3_1_text_u.mdt",
+          "ds_n_msg": 32,
+          "hd_n_msg": 32,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9929,
+          "second_best_hd_file": "sc4_3_2_text_u.mdt",
+          "second_best_jaccard": 0.3659,
+          "aligned_messages": 32,
+          "changed_messages_alnum": 7,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 39,
+          "mes_all_entry_indices": [
+            78,
+            79
+          ],
+          "en_entry_indices": [
+            79
+          ],
+          "hd_file": "sc4_3_2_text_u.mdt",
+          "ds_n_msg": 85,
+          "hd_n_msg": 85,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9974,
+          "second_best_hd_file": "sc4_3_0_text_u.mdt",
+          "second_best_jaccard": 0.3887,
+          "aligned_messages": 85,
+          "changed_messages_alnum": 9,
+          "alignment": {
+            "type": "1:1"
+          }
+        },
+        {
+          "scenario_index": 40,
+          "mes_all_entry_indices": [
+            80,
+            81
+          ],
+          "en_entry_indices": [
+            81
+          ],
+          "hd_file": "sc4_3_2b_text_u.mdt",
+          "ds_n_msg": 85,
+          "hd_n_msg": 23,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9895,
+          "second_best_hd_file": "sc4_3_1_text_u.mdt",
+          "second_best_jaccard": 0.3267,
+          "aligned_messages": 23,
+          "changed_messages_alnum": 2,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 39,
+            "parent_hd_file": "sc4_3_2_text_u.mdt",
+            "parent_ds_n_msg": 85,
+            "stale_tail_range": [
+              23,
+              84
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  22
+                ],
+                "hd_range": [
+                  0,
+                  22
+                ]
+              }
+            ],
+            "note": "DS table length (85) equals parent sc4_3_2_text_u.mdt; offsets [23..84] match parent verbatim. Message 22 ends at EOF (42302), not ds_offs[23]."
+          }
+        },
+        {
+          "scenario_index": 41,
+          "mes_all_entry_indices": [
+            82,
+            83
+          ],
+          "en_entry_indices": [
+            83
+          ],
+          "hd_file": "sc4_3_2c_text_u.mdt",
+          "ds_n_msg": 85,
+          "hd_n_msg": 12,
+          "n_msg_match": false,
+          "jaccard_similarity": 0.9701,
+          "second_best_hd_file": "sc4_3_1_text_u.mdt",
+          "second_best_jaccard": 0.3467,
+          "aligned_messages": 12,
+          "changed_messages_alnum": 6,
+          "alignment": {
+            "type": "stale_parent_offset_tail",
+            "parent_scenario_index": 39,
+            "parent_hd_file": "sc4_3_2_text_u.mdt",
+            "parent_ds_n_msg": 85,
+            "stale_tail_range": [
+              12,
+              84
+            ],
+            "stale_tail_offsets_match_parent": true,
+            "rules": [
+              {
+                "ds_range": [
+                  0,
+                  11
+                ],
+                "hd_range": [
+                  0,
+                  11
+                ]
+              }
+            ],
+            "note": "DS table length (85) equals parent sc4_3_2_text_u.mdt; offsets [12..84] match parent verbatim. Message 11 ends at EOF (94350), not ds_offs[12]."
+          }
+        },
+        {
+          "scenario_index": 42,
+          "mes_all_entry_indices": [
+            84,
+            85
+          ],
+          "en_entry_indices": [
+            85
+          ],
+          "hd_file": "sys_mes_u.mdt",
+          "ds_n_msg": 54,
+          "hd_n_msg": 54,
+          "n_msg_match": true,
+          "jaccard_similarity": 0.9861,
+          "second_best_hd_file": "sc2_3_1b_text_u.mdt",
+          "second_best_jaccard": 0.2142,
+          "aligned_messages": 54,
+          "changed_messages_alnum": 6,
+          "alignment": {
+            "type": "1:1"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Game assets, ROMs, and archives
+Phoenix Wright Ace Attorney Trilogy/
+Phoenix-Wright-DS/
+Phoenix-Wright-DS-USA/
+TGAAC/
+*.nds
+*.sav
+*.zip
+*.7z
+
+# Generated outputs
+output/
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+*.o
+*.elf
+.pytest_cache/
