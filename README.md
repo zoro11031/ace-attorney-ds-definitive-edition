@@ -26,7 +26,7 @@ You only need your own US DS ROMs to apply the patches. You do not need to own t
 
 The DS sprites were made to be seen as pixel art on a small screen, with gritty gradients and hard shadows that give faces and hair real depth. When the HD Trilogy redrew everything with smooth lines and flatter shading, a lot of that texture disappeared.
 
-Manfred von Karma is the classic example. On DS, he looks genuinely menacing. In HD, his skin looks way too smooth for a 65-year-old, and his eyebrows look completely different. Iris is another big one: you can see individual strands of her hair on DS, whereas they blend into a solid block in HD.
+Some characters lose more than others. Faces that looked menacing on DS come out smooth and glossy, and fine details like strands of hair blend together.
 
 Plenty of people love the HD look, and a lot of it comes down to which version you played first. If you prefer the original pixel art and want the cleaner script, these patches are for you.
 
@@ -62,6 +62,99 @@ The HD Trilogy cleaned up mistranslations, fixed typos, and rewrote awkward line
 <img src="docs/images/text-jfa.png" width="520" alt="Before: it's hard to say she's not the culprit. After: it's hard not to say she's the culprit.">
 
 <img src="docs/images/text-tt.png" width="520" alt="Before: The Union Jack is the name of the flag of England. After: The Union Jack is the name of the United Kingdom's flag.">
+
+#### Fixed typos
+
+These are some of the clearest mistakes that are fixed, including the infamous "The miracle never happen." Open a game to see its list. There are no major spoilers, but the lines come from every part of the games.
+
+<details>
+<summary>Phoenix Wright: Ace Attorney</summary>
+
+| DS | This patch |
+| --- | --- |
+| The witness will refrain from wonton winking! | The witness will refrain from wanton winking! |
+| "I... I can't breath! You... you're using up my air!" | "I... I can't breathe! You... you're using up my air!" |
+| Only true conossieurs can understand... | Only true connoisseurs can understand... |
+| The victim's name is written write on the top of | The victim's name is written right on the top of |
+| Your supposed to know these | You're supposed to know these |
+| Wait, I'm not the one on trail here! | Wait, I'm not the one on trial here! |
+| Who's fingerprints are on this!? | Whose fingerprints are on this!? |
+| (That's besides the point...) | (That's beside the point...) |
+| To surmise, the defense claims that... | To summarize, the defense claims that... |
+| Of course they were lead by that legendary duo. | Of course they were led by that legendary duo. |
+| After commiting the crime, | After committing the crime, |
+| Well, what are we wating for? | Well, what are we waiting for? |
+| This is no time to to start | This is no time to start |
+| I'm in training to become an paranormal photographer! | I'm in training to become a paranormal photographer! |
+| He an actor? | Is he an actor? |
+| Well, they keep telling me too, yes. | Well, they keep telling me to, yes. |
+| That what I use to | That's what I use to |
+| The trailer door. It's locked. | The trailer door. It's unlocked. |
+| You remember, Larry? Spring, 4th grade? | You remember, Larry? Spring, end of 3rd grade? |
+
+</details>
+
+<details>
+<summary>Justice for All</summary>
+
+| DS | This patch |
+| --- | --- |
+| The "miracle" never happen. | The "miracle" never happened. |
+| You keep starting at me! | You keep staring at me! |
+| They're both 20/25. | They're both 20/200. |
+| I guess this is an alter. | I guess this is an altar. |
+| you would surly not have won... | you would surely not have won... |
+| Let's us speak of the present | Let us speak of the present |
+| Hmm, where there any other clues | So, were there any other clues |
+| You've cause me enough pain | You've caused me enough pain |
+| Yeah, I head about that... | Yeah, I heard about that... |
+| You're last name is Woodman? | Your last name is Woodman? |
+| That's an intresting poster. | That's an interesting poster. |
+| You don't seem like you're usual sparkling self today. | You don't seem like your usual sparkling self today. |
+| Even a silver of common sense | Even a sliver of common sense |
+| at the scene crime. | at the scene of the crime. |
+| Why you did you stop talking | Why did you stop talking |
+| the circus would be better of without me. | the circus would be better off without me. |
+| Being mean to bullies was not | Not being mean to bullies was not |
+| your legal standing, or should I say, falling? | your legal standing, or should I say, failings? |
+| who lives by being dependant on | who lives by being dependent on |
+
+</details>
+
+<details>
+<summary>Trials and Tribulations</summary>
+
+| DS | This patch |
+| --- | --- |
+| But h-he was just laying there, d-dead! | But h-he was just lying there, d-dead! |
+| even though on one came through | even though no one came through |
+| The blackmail thread didn't scare me. | The blackmail threat didn't scare me. |
+| is actually nothing more then paint stains. | is actually nothing more than paint stains. |
+| When you were in a child, | When you were a child, |
+| best French accent... with itensity! | best French accent... with intensity! |
+| there's was a case once, | there was a case once |
+| (She's must be talking about | (She must be talking about |
+| what where you doing, witness!? | what were you doing, witness!? |
+| (Sound like someone's talking to | (Sounds like someone's talking to |
+| (The real mysterious one is this | (The really mysterious one is this |
+
+</details>
+
+<details>
+<summary>Typos that are still in the HD release</summary>
+
+| HD Trilogy | This patch |
+| --- | --- |
+| it all occured in less than a minute | it all occurred in less than a minute |
+| to lose conciousness | to lose consciousness |
+| a whopee cushion | a whoopee cushion |
+| You are such a annoying child | You are such an annoying child |
+| You look as scrumptous as | You look as scrumptious as |
+| in the neighboorhood of | in the neighborhood of |
+| That's an DMH, right? | That's a DMH, right? |
+| quite unambigious about | quite unambiguous about |
+
+</details>
 
 ### Options Menu
 
