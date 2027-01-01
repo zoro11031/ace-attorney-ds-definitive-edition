@@ -1,18 +1,20 @@
 # Ace Attorney DS: Definitive Edition
 
-In the very first case of Phoenix Wright: Ace Attorney on DS, the judge asks the prosecutor about his "client". The HD Trilogy fixed that line and a whole lot of others, but it also replaced the pixel art.
+At the end of the first case in Phoenix Wright: Ace Attorney on DS, the judge turns to the prosecutor and asks about his "client". He means the witness.
 
-Now you can have both. These patches put the HD Trilogy's script into the original DS versions of Phoenix Wright: Ace Attorney, Justice for All, and Trials and Tribulations. About 3,000 text boxes are different, and the sprites and music are exactly as you remember them.
+<img src="docs/images/text-aa1.png" width="520" alt="Before: Mr. Payne... your client? After: Mr. Payne... Your witness?">
 
-While the games were open on the operating table, they also got:
+The HD Trilogy corrected that line and many others, and redrew all of the art. These patches put the corrected script into the DS versions of Phoenix Wright: Ace Attorney, Justice for All, and Trials and Tribulations, with the original sprites and music. About 3,000 text boxes change across the three games.
 
-- Text speed up to instant, for your fifth playthrough
-- Autoplay, for when you'd rather sit back and watch
-- A backlog, for when you mash A past the one line that mattered
-- Saving that doesn't boot you to the title screen
-- Examine icons that show what you've already checked (yes, even the stepladder)
-- Hold B to fly through text you've already read
-- Every episode unlocked, if you want to go straight to your favorite
+The patches also add things the DS games never had:
+
+- Faster text, from 1.5x to instant
+- Autoplay
+- A backlog of the last 32 text boxes
+- Saving without going back to the title screen
+- Icons that mark what you can examine and what you have already checked
+- Holding B to skip any text, including lines you haven't read
+- An option to unlock every episode
 
 <img src="docs/images/options.png" width="256" alt="Options screen"> <img src="docs/images/backlog.png" width="256" alt="Backlog on the bottom screen">
 
@@ -39,17 +41,15 @@ ED50C3E6  Justice for All
 
 Saves from the original games work. Rename the save file to match the patched ROM, and keep a copy of the original.
 
-Save at the end of a chapter before you switch. The new script has different line lengths, so a save from the middle of a chapter can't resume at the same line. You get a warning when you load one, and the chapter restarts if you continue. This can also happen when you update to a later version of the patch.
+Save at the end of a chapter before you switch. A save stores your position in the script, and that position is different in the new script. If you load a save from the middle of a chapter, you get a warning, and the chapter restarts if you continue. This can also happen when you update to a later version of the patch.
 
 ## Features
 
 ### Script
 
-The HD Trilogy fixed mistranslations and typos from the DS releases and reworded some lines. With those changes, about 3,000 text boxes are different across the three games, and the line breaks are redone for the DS text box. A few typos that are still in the HD version are fixed too.
+The HD Trilogy fixed mistranslations and typos from the DS releases and reworded some lines. The new lines are wrapped again to fit the DS text box. A few typos that are still in the HD version are fixed too.
 
 <img src="docs/images/text-jfa.png" width="520" alt="Before: it's hard to say she's not the culprit. After: it's hard not to say she's the culprit.">
-
-<img src="docs/images/text-aa1.png" width="520" alt="Before: Mr. Payne... your client? After: Mr. Payne... Your witness?">
 
 <img src="docs/images/text-tt.png" width="520" alt="Before: The Union Jack is the name of the flag of England. After: The Union Jack is the name of the United Kingdom's flag.">
 
@@ -62,7 +62,7 @@ There is an Options button on the title screen.
 | Quality of Life | On | Backlog, Examine icons, and saving without quitting |
 | Text Speed | Normal | Normal, 1.5x, 2x, 3x, 4x, or Instant |
 | Autoplay | Off | Dialogue advances without a button press |
-| Hold B to Skip | Read | Skip only text you have read, or all text |
+| Hold B to Skip | Read | Read skips only text you have read, as in the original games. All skips everything. |
 | Unlock All Episodes | No | Every episode is open from the start |
 
 ### Backlog
@@ -85,7 +85,7 @@ The Capcom logo is skipped.
 
 ## Testing
 
-Version 1.0 was tested in melonDS. It hasn't been tried on a real DS or 3DS. If something breaks, open an [issue](../../issues) with the game, the episode, what you played it on, and a screenshot.
+Version 1.0 was tested in melonDS. It hasn't been tried on a real DS or 3DS. If you find a problem, open an [issue](../../issues) with the game, the episode, what you played it on, and a screenshot.
 
 ## Building
 
