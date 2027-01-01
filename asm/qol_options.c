@@ -254,8 +254,12 @@ static const struct { u8 columns, shape, size; } NAME_SECOND[ROW_COUNT] = {{8, 1
 static void request_draw(OptionsState *st, u32 draw) {
     u32 fresh = draw != st->shown;
     st->draw = (u8)draw;
+    if (!st->shown) { /* the scenes use tiles that the game loads only before the title menu */
+        copy_words(OBJ_BACKUP, OBJ_VRAM_MAIN, OBJ_IMAGE_SIZE / 4u);
+        copy_u16(PALETTE_BACKUP, OBJ_PALETTE_MAIN + PAL_BACK * 16u, 64u);
+    }
     if (fresh) { /* keep the tiles that the labels do not use */
-        copy_words(OBJ_IMAGE, OBJ_VRAM_MAIN, OBJ_IMAGE_SIZE / 4u);
+        copy_words(OBJ_IMAGE, OBJ_BACKUP, OBJ_IMAGE_SIZE / 4u);
         st->tiles_changed = 1;
     }
     if (draw == DRAW_BUTTON) {
@@ -492,6 +496,8 @@ void qol_vblank(void) {
         st->draw = DRAW_NONE;
     } else if (st->shown) {
         hide_objs();
+        copy_words(OBJ_VRAM_MAIN, OBJ_BACKUP, OBJ_IMAGE_SIZE / 4u);
+        copy_u16(OBJ_PALETTE_MAIN + PAL_BACK * 16u, PALETTE_BACKUP, 64u);
         st->shown = 0;
     }
     if (hotspot_vblank) hotspot_vblank();

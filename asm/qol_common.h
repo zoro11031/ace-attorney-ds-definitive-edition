@@ -23,6 +23,10 @@ typedef signed int     s32;
  * which is not in use on the title screen. */
 #define OBJ_IMAGE         ((u32 *)(QOL_BACKLOG_STATE + 0x2000u))
 #define OBJ_IMAGE_SIZE    0x4000u
+/* The game's OBJ VRAM and palettes 12 to 15 while the title menu shows other OBJs. They
+ * follow OBJ_IMAGE and use Backlog.box, which is empty on the title screen. */
+#define OBJ_BACKUP        ((u32 *)(QOL_BACKLOG_STATE + 0x6000u))
+#define PALETTE_BACKUP    ((u16 *)(QOL_BACKLOG_STATE + 0xA000u))
 #define LABEL_BUFFER      ((u32 *)(QOL_STATE_ADDR + 0x2600u)) /* 512 bytes, the last unpacked label cell */
 
 /* POWCNT1 bit 15 is clear in all three games: the Main engine drives the bottom

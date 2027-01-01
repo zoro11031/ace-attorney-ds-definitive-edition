@@ -4,11 +4,12 @@ import struct
 
 SOURCES = ("qol_save.c",)
 
-# (handler of save prompt state 4, its table slot, menu handler after Yes, its table slot, menu handler after No)
+# Table of save prompt states (g_main + 9), the states 3, 4, 6, and 7 in it, the function that
+# returns the message work of the prompt, and the function that starts a message
 GAMES = {
-    "AGYE": (0x0202725C, 0x020B420C, 0x02046BC4, 0x020BBC20, 0x02047164),
-    "A2GE": (0x02027CD0, 0x02095224, 0x02043084, 0x02099864, 0x020436E0),
-    "YG3E": (0x02027124, 0x020AC6E4, 0x02044964, 0x020B1D30, 0x02044664),
+    "AGYE": (0x020B41FC, 0x02027618, 0x0202725C, 0x02027084, 0x02027020, 0x020250CC, 0x020250B4),
+    "A2GE": (0x02095214, 0x0202814C, 0x02027CD0, 0x02027B18, 0x02027ABC, 0x02025A80, 0x02025A68),
+    "YG3E": (0x020AC6D4, 0x02026EB4, 0x02027124, 0x0202772C, 0x02027824, 0x020231D8, 0x020231FC),
 }
 
 
@@ -27,12 +28,15 @@ def _branch(src: int, dst: int, link: bool) -> bytes:
 
 
 def defines(code: str) -> dict[str, int]:
-    save_exit, _, yes_menu, _, no_menu = GAMES[code]
+    _, ask, leave, retry, done, message, start = GAMES[code]
     buffer, tag, offsets, get_slot, mid_chapter, _, checksum, _ = SLOTS[code]
     return {
-        "ORIG_SAVE_EXIT_ADDR": save_exit,
-        "ORIG_SAVE_YES_MENU_ADDR": yes_menu,
-        "SAVE_NO_MENU_ADDR": no_menu,
+        "ORIG_SAVE_ASK_ADDR": ask,
+        "ORIG_SAVE_EXIT_ADDR": leave,
+        "SAVE_RETRY_ADDR": retry,
+        "ORIG_SAVE_DONE_ADDR": done,
+        "PROMPT_MESSAGE_ADDR": message,
+        "START_MESSAGE_ADDR": start,
         "SLOT_BUFFER_ADDR": buffer,
         "SCRIPT_TAG_OFF": tag,
         "SLOT_OFFSETS_ADDR": offsets,
@@ -43,13 +47,14 @@ def defines(code: str) -> dict[str, int]:
 
 
 def patches(code: str, syms: dict[str, int]) -> list[tuple[int, bytes, bytes]]:
-    save_exit, exit_slot, yes_menu, yes_slot, _ = GAMES[code]
+    states, ask, leave, _, done, _, _ = GAMES[code]
     _, _, _, _, _, read_flag, checksum, checksum_call = SLOTS[code]
     word = lambda value: struct.pack("<I", value)
     first_instruction = {"AGYE": 0xE59F000C, "A2GE": 0xE59F000C, "YG3E": 0xE59F0014}[code]  # ldr r0, [pc, ...]
     return [
-        (exit_slot, word(save_exit), word(syms["qol_save_exit"])),
-        (yes_slot, word(yes_menu), word(syms["qol_save_yes_menu"])),
+        (states + 3 * 4, word(ask), word(syms["qol_save_ask"])),
+        (states + 4 * 4, word(leave), word(syms["qol_save_exit"])),
+        (states + 7 * 4, word(done), word(syms["qol_save_done"])),
         (checksum_call, _branch(checksum_call, checksum, True), _branch(checksum_call, syms["qol_save_checksum"], True)),
         (read_flag, word(first_instruction), _branch(read_flag, syms["qol_saved_mid_chapter"], False)),
     ]

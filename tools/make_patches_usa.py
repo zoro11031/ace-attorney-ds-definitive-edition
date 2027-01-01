@@ -129,7 +129,7 @@ def _make_game(entry: tuple[str, str, str, str]) -> list[str]:
 def main() -> int:
     PATCH_DIR.mkdir(parents=True, exist_ok=True)
     readme_lines = [
-        "Ace Attorney DS: Definitive Edition 1.0.1 (USA)",
+        "Ace Attorney DS: Definitive Edition 1.0.2 (USA)",
         "========================================================================",
         "",
         "You need only a US ROM and its patch. The HD Trilogy is not required.",
@@ -147,7 +147,8 @@ def main() -> int:
         "  - Unlock All Episodes (Yes/No)",
         "- Examine: an icon shows when the cursor is over something to examine, and a check",
         "  shows when it has been examined.",
-        "- You can save without quitting.",
+        "- You can save without quitting. After a save, the game asks if you want to return\n"
+        "  to the title screen.",
         "- Press SELECT to read a backlog of the last 32 text boxes.",
         "- Topics, locations, choices, and Court Record text use the revised HD wording.",
         "  Typos and wrong details that remained in the HD version are corrected.",

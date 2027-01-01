@@ -180,7 +180,7 @@ During investigations, a magnifying glass pops up whenever your cursor is over s
 
 ### Saving
 
-Hit START to save your game and jump right back into playing, instead of getting bounced to the title screen like in the original releases.
+Hit START to save your game and jump right back into playing, instead of getting bounced to the title screen like in the original releases. After saving, the game asks if you want to return to the title screen.
 
 ### Faster Startup
 

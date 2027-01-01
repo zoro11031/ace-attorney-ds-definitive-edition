@@ -11,7 +11,7 @@ SCRIPT = """
 import struct, sys
 sys.path[:0] = [{root!r}, {root!r} + "/tools"]
 import arm9_patch, qol_hotspot
-from tools.emu.devrom import build
+from tools.emu.devrom import ROOT, build
 from tools.emu.ds import DS
 
 import atexit, os
@@ -87,6 +87,10 @@ check([i for i in range(len(sav)) if sav[i] != blank[i]], list(range(0x70, 0x78)
 ds.press("DOWN"); check(cursor(), 0)
 ds.press("A", after=200)
 check(ds.u32(spec.shadow_oam_main_addr + 102 * 8) & 0x300, 0x200)  # Options OBJs hidden
+# The scenes use OBJ tiles and palettes that are loaded before the title menu.
+objs = lambda ds: (ds.read(0x06400000, 0x4000), ds.read(0x05000200, 0x200))
+original = DS(ROOT / spec.rom_path); original.run(900); original.press("A", after=200)
+check(objs(ds) == objs(original), True); del original
 ds = DS(sys.argv[2], sav)
 ds.run(700); check(settings(), (3, 1, 1, 0, 1))
 
@@ -383,21 +387,29 @@ def open_prompt():
 
 def save():
     ds.press("LEFT"); ds.press("A", after=450)
+ANSWER = spec.g_main_addr + 0x23  # 0 Yes, 1 No
 
-# Quality of Life on: each save returns to the scene, and the dialogue continues.
+# Quality of Life on: each save asks about the title screen. No returns to the scene, and the
+# dialogue continues. The second save checks that the prompt starts with the first question again.
 start()
 saves = [ds.sav()]
 check(list(saves[0][0x70:0x77]), record)
 for _ in range(2):
     before = open_prompt(); prompt = ds.state()
     save()
+    check((ds.u8(MODE), ds.u8(ANSWER)), (10, 1))  # "Return to title screen?", No selected
+    question = ds.state(); saves.append(ds.sav())
+    ds.press("A", after=250)
     check((ds.u8(MODE), (text(), panel()) == before), (3, True))
-    saves.append(ds.sav())
     ds.press("A", after=150); assert text() != before[0], "the dialogue did not advance"
 assert len(set(sav[0x80:] for sav in saves)) == 3, "a save did not change the save slot"
 check(saves[2][0x70:0x78], saves[0][0x70:0x78])  # the settings record
 
-# Off: saving goes to the title screen.
+# Yes goes to the title screen and does not save again.
+ds.load_state(question); ds.press("LEFT"); ds.press("A", after=250)
+check((ds.u8(MODE), ds.sav() == saves[2]), (1, True))
+
+# Off: saving goes to the title screen without the second question.
 ds.load_state(prompt); ds.write(base + 1, bytes([1]))
 save(); check(ds.u8(MODE), 1)
 

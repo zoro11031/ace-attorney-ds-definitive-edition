@@ -50,6 +50,7 @@ typedef struct {
 _Static_assert(0x3000u + sizeof(Backlog) <= QOL_STATE_SIZE, "BSS_BUMP is too small");
 _Static_assert(__builtin_offsetof(Backlog, vram) <= 0x2000u &&
                __builtin_offsetof(Backlog, box) >= 0x2000u + OBJ_IMAGE_SIZE, "OBJ_IMAGE must be inside vram");
+_Static_assert(__builtin_offsetof(Backlog, first) >= 0xA080u, "the OBJ backup must end before `first`");
 
 #define REG_BLDCNT      (*(volatile u16 *)0x04000050u)
 /* The scroll registers are write-only. The game copies these values to them, X then Y,

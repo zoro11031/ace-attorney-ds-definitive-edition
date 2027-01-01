@@ -119,7 +119,7 @@ The title menu has its own state table: init, fade-in, input, then the exit stat
 - The table at `AGYE 0x020BBBC4`, `A2GE 0x02099834`, and `YG3E 0x020B1CF0` belongs to a different menu. It does not run while New Game is displayed.
 - `DrawQuad` accepts `-1` for the size and source fields to use the full image. Images 75, 76, and 77 are the New Game text, left cap, and right cap.
 
-`asm/qol_options.c` replaces `table[2]`. It adds the Options button as the third entry and draws the Options screen with the game's button plate, arrows (`epi_sel0`, `epi_sel1`), and Back tab. `tools/arm9_patch.py` copies the arrow and tab pixels from the source ROM. `tools/render_labels.py` generates the text labels as compressed data, and `label_cell()` unpacks them. The format is similar to LZ10 with longer matches. It is 20% smaller for the labels. This takes longer than one VBlank, so `request_draw()` draws the tiles into an image of OBJ VRAM in main RAM. `show_objs()` copies the image in the next VBlank. The image is in the VRAM buffer of the backlog, which is not in use on the title screen.
+`asm/qol_options.c` replaces `table[2]`. It adds the Options button as the third entry and draws the Options screen with the game's button plate, arrows (`epi_sel0`, `epi_sel1`), and Back tab. `tools/arm9_patch.py` copies the arrow and tab pixels from the source ROM. `tools/render_labels.py` generates the text labels as compressed data, and `label_cell()` unpacks them. The format is similar to LZ10 with longer matches. It is 20% smaller for the labels. This takes longer than one VBlank, so `request_draw()` draws the tiles into an image of OBJ VRAM in main RAM. `show_objs()` copies the image in the next VBlank. The image is in the VRAM buffer of the backlog, which is not in use on the title screen. The scenes use OBJ tiles that are loaded before the title menu, for example the gray bars. `request_draw()` therefore copies OBJ VRAM and palettes 12 to 15 to the backlog's box list first, and `qol_vblank()` restores them when the labels are hidden.
 
 | Option | Values | Default |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ The game marks a message as read when the next message starts. The handler there
 
 ### 5c. Save without quitting
 
-START opens the save prompt. In the original games, Yes saves and goes to the title screen, and No returns to the scene. When Quality of Life is on, Yes saves and returns to the scene. `asm/qol_save.c` uses the path that No takes.
+START opens the save prompt. In the original games, Yes saves and goes to the title screen, and No returns to the scene. When Quality of Life is on, the prompt asks "Return to title screen?" after the save, with No selected.
 
 The prompt is mode 10 (`g_main + 8`). Entering it copies the scene to backup buffers and the previous mode to `g_main + 0xC`. The state is at `g_main + 9`, and the answer is at `g_main + 0x23` (0 Yes, 1 No).
 
@@ -205,18 +205,11 @@ The prompt is mode 10 (`g_main + 8`). Entering it copies the scene to backup buf
 | 5 | Leaves a prompt at the end of a chapter (`g_main + 0xB` is not 0) |
 | 6 | Shows an error, then returns to state 3 |
 
-Two table entries are replaced:
+Entries 3, 4, and 7 of the state table are replaced. The addresses are in `tools/qol_save.py`.
 
-| | `AGYE` | `A2GE` | `YG3E` |
-| --- | --- | --- | --- |
-| State 4 slot | `0x020B420C` | `0x02095224` | `0x020AC6E4` |
-| State 4 handler | `0x0202725C` | `0x02027CD0` | `0x02027124` |
-| Menu slot after Yes | `0x020BBC20` | `0x02099864` | `0x020B1D30` |
-| Menu handler after Yes | `0x02046BC4` | `0x02043084` | `0x02044964` |
-| Menu handler after No | `0x02047164` | `0x020436E0` | `0x02044664` |
-
-- `qol_save_exit()` changes the answer to No in state 4. A failed save does not reach this state with the answer Yes.
-- The restored scene sends request 35 to the menu to close the save panel. The menu handler for Yes ignores it. `qol_save_yes_menu()` passes it to the handler for No.
+- `qol_save_done()` replaces state 7. After 60 frames it calls state 6, which shows the prompt again, and then points the message at a script in the ITCM code. The question is not in `mes_all.bin`, because a change there gives a new script ID.
+- `qol_save_ask()` replaces state 3. Yes to the second question goes to the original state 7 and does not save. In `A2GE` and `YG3E`, the menu starts the message "Do not turn off the power." for Yes, so the function erases and ends it.
+- `qol_save_exit()` replaces state 4. It clears the flag of the second question and calls the original function.
 
 Saves at the end of a chapter use state 5 and do not change.
 

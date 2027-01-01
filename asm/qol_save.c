@@ -1,33 +1,74 @@
-/* Saving with START returns to the scene. Saves contain a tag that identifies the scripts. */
+/* After a save with START, the prompt also asks about the title screen. Saves contain a tag that identifies the scripts. */
 #include "qol_common.h"
 
-#define ANSWER_OFF 0x23u /* 0 Yes, 1 No */
+#define PROMPT_STATE  G_MAIN_U8(0x09u)
+#define PROMPT_STEP   G_MAIN_U8(0x0Au)
+#define PROMPT_FORCED G_MAIN_U8(0x0Bu) /* the prompt at the end of a chapter */
+#define ANSWER        G_MAIN_U8(0x23u) /* 0 Yes, 1 No */
+enum { STATE_ASK = 3, STATE_DONE = 7 };
+#define DONE_FRAMES   60u /* "Game saved." is shown this long */
 
-#define MENU_REQUEST_OFF   (MENU_INDEX_OFF - 1u)
-#define REQUEST_CLOSE      35u /* sent to the menu when a scene is restored */
-#define PHASE_NO           3u
-#define STEP_WAIT_REQUEST  3u
+/* 1 while the prompt asks about the title screen. The last byte of the hotspot area is free. */
+#define ASK_TITLE (*(volatile u8 *)(QOL_HOTSPOT_STATE + 0x7FFu))
 
-/* Replaces the state of the save prompt that leaves it. The game goes to the
- * title screen here for Yes and restores the scene for No. A failed save goes
- * back to the prompt, so Yes means that the save is complete. Saves at the end
- * of a chapter leave through a different state. */
-void qol_save_exit(u8 *work) {
-    if (qol_extras_on()) work[ANSWER_OFF] = 1;
-    ((void (*)(u8 *))ORIG_SAVE_EXIT_ADDR)(work);
-}
+/* "Return to title screen?" with the commands of the message "Save your game?". It is
+ * here because a change to the scripts makes saves from older versions invalid. */
+static const u16 TITLE_QUESTION[] = {
+    0x00, 0x0B, 1, 0x42, 0, 0x5D, 1, 0x48, 9, 54, 0x01,
+    155, 168, 183, 184, 181, 177, 383, 183, 178, 383, 183, 172, 183, 175,
+    168, 383, 182, 166, 181, 168, 168, 177, 191,
+    0x03, 0, 0x5D, 0, 0x0B, 255, 0x42, 1, 0x45, 0x0D,
+};
+#define QUESTION_END (TITLE_QUESTION + sizeof(TITLE_QUESTION) / 2u - 10u) /* the commands after the text */
 
-/* Replaces the menu phase that follows Yes. Only the phase that follows No can
- * close the save panel and show the previous menu, so it handles that request. */
-void qol_save_yes_menu(u8 *work) {
-    if (work[MENU_REQUEST_OFF] != REQUEST_CLOSE) {
-        ((void (*)(u8 *))ORIG_SAVE_YES_MENU_ADDR)(work);
+/* The game's copy of BLDCNT and BLDALPHA. Its offset from the DISPCNT copy is the same in all games. */
+#define SHADOW_BLEND (*(volatile u32 *)(SHADOW_DISPCNT_MAIN_ADDR - 8u))
+/* Position in the script of the prompt */
+#define PROMPT_SCRIPT (*(const u16 *volatile *)(((u8 *(*)(void))PROMPT_MESSAGE_ADDR)() + 0x0Cu))
+
+/* Replaces the state that shows "Game saved." and then goes to the title screen. Ask
+ * first: the state that follows a failed save shows the prompt again when A is pressed. */
+void qol_save_done(u8 *work) {
+    if (!qol_extras_on() || PROMPT_FORCED || ASK_TITLE) {
+        ((void (*)(u8 *))ORIG_SAVE_DONE_ADDR)(work);
         return;
     }
-    u8 *menu = work + work[MENU_INDEX_OFF] * 188u;
-    menu[1] = PHASE_NO;
-    menu[2] = STEP_WAIT_REQUEST;
-    ((void (*)(u8 *))SAVE_NO_MENU_ADDR)(work);
+    if (++PROMPT_STEP < DONE_FRAMES) return;
+    PROMPT_STEP = DONE_FRAMES;
+    u16 keys = KEYS_PRESSED;
+    KEYS_PRESSED = KEY_A;
+    ((void (*)(u8 *))SAVE_RETRY_ADDR)(work);
+    KEYS_PRESSED = keys;
+    if (PROMPT_STATE != STATE_ASK) return; /* the message is not complete */
+    ASK_TITLE = 1;
+    ANSWER = 1;
+    PROMPT_SCRIPT = TITLE_QUESTION;
+}
+
+/* Replaces the state that asks and saves. Yes to the second question does not save again. */
+void qol_save_ask(u8 *work) {
+    if (ASK_TITLE) {
+        /* In two of the games, the menu starts the message "Do not turn off the power." for Yes. */
+        const u16 *script = PROMPT_SCRIPT;
+        if (script < TITLE_QUESTION || script > QUESTION_END + 10u) {
+            u32 blend = SHADOW_BLEND;
+            ((void (*)(u32))START_MESSAGE_ADDR)(1u); /* erases its first letter */
+            SHADOW_BLEND = blend;
+            PROMPT_SCRIPT = QUESTION_END;
+        }
+        if (PROMPT_STEP && !ANSWER) {
+            PROMPT_STATE = STATE_DONE;
+            PROMPT_STEP = DONE_FRAMES - 16u; /* the fade starts before the button "Saving..." */
+            return;
+        }
+    }
+    ((void (*)(u8 *))ORIG_SAVE_ASK_ADDR)(work);
+}
+
+/* Replaces the state that leaves the prompt: title screen for Yes, scene for No. */
+void qol_save_exit(u8 *work) {
+    ASK_TITLE = 0;
+    ((void (*)(u8 *))ORIG_SAVE_EXIT_ADDR)(work);
 }
 
 /*
