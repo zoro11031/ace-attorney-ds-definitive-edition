@@ -8,7 +8,7 @@ Even in the very first case, the original DS script has the judge turn to the pr
 
 <img src="docs/images/text-aa1.png" width="520" alt="Before: Mr. Payne... your client? After: Mr. Payne... Your witness?">
 
-Roughly 3,000 text boxes are updated across the three games. On top of the script fixes, the patches add modern quality-of-life features the DS originals never had:
+On top of the script fixes, the patches add modern quality-of-life features the DS originals never had:
 
 * Faster text speeds, from 1.5x all the way to instant
 * Autoplay
