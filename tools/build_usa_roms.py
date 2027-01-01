@@ -34,9 +34,9 @@ SCRIPT_BUFFER_SIZES = {"GS1": 0x2D000, "GS2": 0x3E800, "GS3": 0x32000}
 SYSTEM_MESSAGES = {1: "Save your game?", 4: "Erase all save data?", 6: "Game saved."}
 
 OUTPUT_ROM_NAMES_USA: dict[str, str] = {
-    "GS1": "Phoenix Wright - Ace Attorney (USA) (HD Script).nds",
-    "GS2": "Phoenix Wright - Ace Attorney - Justice for All (USA) (HD Script).nds",
-    "GS3": "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA) (HD Script).nds",
+    "GS1": "Phoenix Wright - Ace Attorney (USA) (Definitive Edition).nds",
+    "GS2": "Phoenix Wright - Ace Attorney - Justice for All (USA) (Definitive Edition).nds",
+    "GS3": "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA) (Definitive Edition).nds",
 }
 
 PRESERVED_OPCODES: tuple[int, ...] = (0x0A, 0x34)
@@ -318,6 +318,7 @@ def build_game(
 
     new_mes_all = nds.pack_mes_all(mes_entries, align=4)
     replacements = {"mes_all.bin": new_mes_all, "data.bin": data_bin}
+    patched_arm9 = arm9_patch.set_script_id(patched_arm9, new_mes_all)
 
     dst_rom.parent.mkdir(parents=True, exist_ok=True)
     arm9_patch.repack_rom_extended_arm9(src_rom, dst_rom, replacements, patched_arm9)

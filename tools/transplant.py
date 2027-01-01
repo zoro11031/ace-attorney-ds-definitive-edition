@@ -36,16 +36,32 @@ CREDIT_MARK = "\u25a0"
 HD_CORRECTIONS: dict[tuple[str, str, int], tuple[str, str]] = {
     ("AA1", "sc2_0_text_u.mdt", 120): ("studios isn't", "studios aren't"),  # plural verb, as on DS
     ("AA1", "sc4_4b_text_u.mdt", 81): ("Gant lead", "Gant led"),  # past tense
+    ("JFA", "sc1_3_0_text_u.mdt", 27): ("conciousness", "consciousness"),  # spelling
+    ("JFA", "sc2_0_text_u.mdt", 146): ("whopee", "whoopee"),  # spelling
+    ("JFA", "sc2_1_1_text_u.mdt", 21): ("mexican", "Mexican"),  # capital letter
     ("JFA", "sc2_3_0_text_u.mdt", 52): ("severly", "severely"),  # spelling
     ("JFA", "sc3_0_1_text_u.mdt", 67): ("glad share", "glad to share"),  # missing word
     ("JFA", "sc3_0_1_text_u.mdt", 199): ("yet to solved", "yet to solve"),  # infinitive
+    ("JFA", "sc3_1_0_text_u.mdt", 81): ("such a annoying", "such an annoying"),  # article
     ("JFA", "sc3_2_0_text_u.mdt", 25): ("Look like you", "Looks like you"),  # verb form
+    ("T&T", "sc0_1_text_u.mdt", 34): ("occured", "occurred"),  # spelling
+    ("T&T", "sc0_1_text_u.mdt", 39): ("occured", "occurred"),  # spelling
+    ("T&T", "sc2_2_text_u.mdt", 55): ("an DMH", "a DMH"),  # article
+    ("T&T", "sc3_0_0_text_u.mdt", 46): ("scrumptous", "scrumptious"),  # spelling
+    ("T&T", "sc3_0_1_text_u.mdt", 53): ("neighboorhood", "neighborhood"),  # spelling
     ("T&T", "sc4_1_1_text_u.mdt", 36): ("had  died", "had died"),  # two spaces
+    ("T&T", "sc4_3_0_text_u.mdt", 39): ("unambigious", "unambiguous"),  # spelling
     ("T&T", "sc4_2_1b_text_u.mdt", 189): ("Hey, pall!", "Hey, pal!"),  # spelling
 }
 
 # "Do not turn the system off" of HD is wider than the save panel. The DS text fits.
 KEPT_MESSAGES = frozenset({("JFA", "sys_mes_u.mdt", 8), ("T&T", "sys_mes_u.mdt", 8)})
+
+# Pauses after the text of a box that continues without input: (game, file, message) -> (box, frames).
+# HD has a longer text here than DS, and removes it after 7 frames.
+ADDED_PAUSES: dict[tuple[str, str, int], tuple[int, int]] = {
+    ("AA1", "sc2_1_text_u.mdt", 51): (25, 50),  # "Eh!? ME!?"
+}
 
 # Commands that build_usa_roms.py adds to system messages: {message: commands}.
 # These move the text of the save and erase questions to the center of the panel.
@@ -381,9 +397,10 @@ def _merge_body(
         [_align_key(t, lambda c: charmap.decode_ds_codes([c], game)) for t in ds_body],
         [_align_key(t, charmap.decode_hd_char) for t in hd_body],
     )
-    # HD has a few curved quotes. A box with straight quotes on DS keeps this style.
+    # HD has a few curved quotes. A box with straight quotes on DS or in HD gets only straight quotes.
     ds_codes = {t.code for t in ds_body if isinstance(t, mdt.TextToken)}
-    straight = charmap.CHAR_TO_DS[game]['"'] in ds_codes
+    hd_chars = {charmap.decode_hd_char(t.code) for t in hd_body if isinstance(t, mdt.TextToken)}
+    straight = charmap.CHAR_TO_DS[game]['"'] in ds_codes or '"' in hd_chars
     out: list[mdt.Token] = []
     for j, t in enumerate(hd_body):
         out += [ds_body[i] for i in inserted.get(j, [])]
@@ -441,6 +458,13 @@ def _transplant_box(
     if last_color != _color_after(prefix + body + suffix, ds_color):
         body.append(mdt.ControlToken(COLOR, (last_color,)))
     return prefix + body + suffix
+
+
+def _add_pause(tokens: list[mdt.Token], box: int, frames: int) -> list[mdt.Token]:
+    """Add a pause after the last character of a box."""
+    start = sum(len(b) + 1 for b, _ in wrap.split_boxes(tokens)[:box])
+    at = start + _text_body(wrap.split_boxes(tokens)[box][0])[1]
+    return [*tokens[:at], mdt.ControlToken(WAIT, (frames,)), *tokens[at:]]
 
 
 def _transplant_message_tokens(
@@ -911,6 +935,8 @@ def transplant_scenario(
                 )
             )
         elif status == "ported" and new_tokens is not None:
+            if (game, hd_file, ds_idx) in ADDED_PAUSES:
+                new_tokens = _add_pause(new_tokens, *ADDED_PAUSES[game, hd_file, ds_idx])
             try:
                 _move_local_jumps(seg.tokens, new_tokens)
             except ValueError as e:

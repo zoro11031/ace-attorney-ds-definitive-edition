@@ -44,19 +44,19 @@ GAME_SPECS: dict[str, dict[str, Any]] = {
     "GS1": {
         "game_key": "AA1",
         "rom_code": "AGYE",
-        "output_name": "Phoenix Wright - Ace Attorney (USA) (HD Script).nds",
+        "output_name": "Phoenix Wright - Ace Attorney (USA) (Definitive Edition).nds",
         "unlocked_ep_fn": 0x02025CCC,
     },
     "GS2": {
         "game_key": "JFA",
         "rom_code": "A2GE",
-        "output_name": "Phoenix Wright - Ace Attorney - Justice for All (USA) (HD Script).nds",
+        "output_name": "Phoenix Wright - Ace Attorney - Justice for All (USA) (Definitive Edition).nds",
         "unlocked_ep_fn": 0x02026728,
     },
     "GS3": {
         "game_key": "T&T",
         "rom_code": "YG3E",
-        "output_name": "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA) (HD Script).nds",
+        "output_name": "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA) (Definitive Edition).nds",
         "unlocked_ep_fn": 0x02028DDC,
     },
 }

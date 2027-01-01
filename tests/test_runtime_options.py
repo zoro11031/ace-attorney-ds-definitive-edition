@@ -388,6 +388,25 @@ ds = DS(sys.argv[2], saves[2])
 ds.run(260); check(ds.u8(base), 3)  # the settings are still read
 ds.press("A", after=250); ds.press("A", after=400)
 check(text() == before[0], True)
+
+# The same save with the tag of other scripts: a warning. Cancel returns to the title menu,
+# and Continue starts the chapter from its beginning.
+import qol_save
+_, tag_at, table = qol_save.SLOTS[code][:3]
+sav = bytearray(saves[2]); slot = None
+for start_at in (ds.u32(table), ds.u32(table + 4)):
+    checksum, tag = (struct.unpack_from("<I", sav, start_at + i)[0] for i in (0, tag_at))
+    if 0 < tag < 0xFFFFFFFF: slot = start_at
+assert slot is not None, "the save has no script tag"
+checksum, tag = (struct.unpack_from("<I", sav, slot + i)[0] for i in (0, tag_at))
+struct.pack_into("<I", sav, slot, (checksum - tag + (tag ^ 1)) & 0xFFFFFFFF)
+struct.pack_into("<I", sav, slot + tag_at, tag ^ 1)
+ds = DS(sys.argv[2], bytes(sav))
+SCREEN_VERSION = 6
+ds.run(260); ds.press("A", after=60); check(ds.u8(base + 3), SCREEN_VERSION)
+ds.press("A", after=60); check((ds.u8(base + 3), ds.u8(MODE)), (0, 1))
+ds.press("A", after=60); ds.press("LEFT", after=10); ds.press("A", after=250); ds.press("A", after=400)
+check((ds.u8(MODE), text() != before[0]), (3, True))
 """
 
 

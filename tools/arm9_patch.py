@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import importlib.util
 import struct
@@ -24,6 +25,7 @@ import nds
 
 ARM9_BASE = 0x02000000
 NITROCODE = struct.pack("<I", 0xDEC00621)
+SCRIPT_ID_MARK = b"QSID"  # before the ID in asm/qol_save.c
 ARM_NOP = b"\x00\x00\xa0\xe1"  # mov r0, r0
 BSS_BUMP = 0xE000
 PAGE_WAIT_OPCODES = (0x02, 0x0A, 0x2D)
@@ -523,6 +525,19 @@ def patch_arm9(arm9: bytes, game_code_or_key: str) -> tuple[bytes, dict[str, obj
     return bytes(buf), info
 
 
+def script_id(mes_all: bytes) -> int:
+    """Return the ID of a set of scripts. Saves contain it (see asm/qol_save.c). It is never 0."""
+    return int.from_bytes(hashlib.sha256(mes_all).digest()[:4], "little") or 1
+
+
+def set_script_id(arm9: bytes, mes_all: bytes) -> bytes:
+    """Write the ID of the built scripts to an ARM9 from patch_arm9()."""
+    if arm9.count(SCRIPT_ID_MARK) != 1:
+        raise ValueError("script ID position not found")
+    off = arm9.index(SCRIPT_ID_MARK) + len(SCRIPT_ID_MARK)
+    return arm9[:off] + struct.pack("<I", script_id(mes_all)) + arm9[off + 4 :]
+
+
 def _arm9_footer(rom: bytes, hdr: nds.NDSHeader) -> bytes:
     """Return the 12 bytes after ARM9, or b"" if the ROM has none.
 
@@ -553,6 +568,8 @@ def repack_rom_extended_arm9(
     when len(arm9) exceeds arm7_rom_offset - arm9_rom_offset.
     """
     src_data = bytes(Path(src_nds).read_bytes())
+    if "mes_all.bin" in replacements and set_script_id(arm9, replacements["mes_all.bin"]) != arm9:
+        raise ValueError("The ARM9 has the ID of other scripts. Call set_script_id() first.")
     hdr = nds.read_header(src_data)
     if hdr.arm9_overlay_size != 0 or hdr.arm7_overlay_size != 0:
         raise ValueError("Overlay relocation not supported by repack_rom_extended_arm9")

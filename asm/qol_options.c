@@ -21,12 +21,15 @@ typedef struct {
     u8 io;            /* IO_* */
     u8 io_tries;      /* frames the current transfer has waited for the card */
     u8 changed;       /* settings differ from the save file */
-    u8 confirm_yes;   /* cursor of the Unlock All Episodes warning */
+    u8 confirm_yes;   /* cursor of a warning */
     u8 press;         /* frames since the Options button was pressed */
     u8 tilt;          /* how far the pressed button has turned: 0 to 3 */
     u8 tiles_changed; /* OBJ_IMAGE differs from OBJ VRAM */
     const u16 *auto_box; /* script position of that box */
     u8 record[8];     /* save file record: "QOL", version, 3 settings, checksum */
+    u32 save_words[2]; /* checksum and script tag of the save slot */
+    u8 save_word;     /* the one that is read */
+    u8 start_chapter; /* 1 = Continue starts the chapter from its beginning */
 } OptionsState;
 
 #define STATE ((OptionsState *)QOL_STATE_ADDR)
@@ -35,9 +38,9 @@ _Static_assert(LABEL_CELL_SIZE <= QOL_HOTSPOT_STATE - (QOL_STATE_ADDR + 0x2600u)
 
 /* These values are stored in the save file. The labels use the same order. */
 enum { SPEED_2X, SPEED_NORMAL, SPEED_INSTANT, SPEED_1_5X, SPEED_3X, SPEED_4X, SPEED_COUNT };
-enum { SCREEN_TITLE, SCREEN_OPTIONS, SCREEN_CONFIRM, SCREEN_SAVING, SCREEN_OPENING };
+enum { SCREEN_TITLE, SCREEN_OPTIONS, SCREEN_CONFIRM, SCREEN_SAVING, SCREEN_OPENING, SCREEN_CHECK, SCREEN_VERSION };
 enum { ROW_ENHANCED, ROW_SPEED, ROW_AUTOPLAY, ROW_SKIP, ROW_UNLOCK, ROW_COUNT };
-enum { DRAW_NONE, DRAW_BUTTON, DRAW_SCREEN, DRAW_CONFIRM };
+enum { DRAW_NONE, DRAW_BUTTON, DRAW_SCREEN, DRAW_CONFIRM, DRAW_VERSION };
 enum { IO_NOT_LOADED, IO_TRANSFER, IO_IDLE };
 enum { CARD_PENDING, CARD_OK, CARD_ERROR };
 
@@ -83,7 +86,7 @@ typedef struct {
 #define ARROW_R_X   223
 #define BACK_Y      160 /* same place as on the episode select screen */
 
-/* Unlock All Episodes warning */
+/* Warnings */
 #define PANEL_Y     28
 #define PANEL_H     80
 #define CONFIRM_Y   124
@@ -101,7 +104,7 @@ typedef struct {
 #define TILE_NAMES   (TILE_ABOUT + 3u * CELL_TILES + NAME_STRIDE) /* 7 cells */
 #define TILE_VALUES  (TILE_NAMES + 7u * NAME_STRIDE) /* 5 cells */
 #define TILE_ART     440u /* right arrow, left arrow, Back tab */
-#define TILE_WARNING 64u  /* 12 cells, then Yes and No; replaces the tiles above */
+#define TILE_WARNING 64u  /* 12 cells, then the 2 buttons; replaces the tiles above */
 #define PAL_INK      15u
 #define PAL_OUTLINE  14u
 #define PAL_ARROW    13u
@@ -156,14 +159,14 @@ static void draw_panel(s32 x, s32 y, s32 w, s32 h) {
     }
 }
 
-/* Unpack the LZ10 data of a label cell. The BIOS function rejects sources in ITCM. */
+/* Unpack a label cell. tools/render_labels.py describes the format. */
 const u32 *label_cell(u32 cell) {
     const u8 *src = LABEL_DATA + LABEL_OFFSETS[cell];
     u8 *out = (u8 *)LABEL_BUFFER;
     for (u32 n = 0, flags = 0; n < LABEL_CELL_SIZE; flags <<= 1) {
         if (!(flags & 0xFFu)) flags = (u32)*src++ << 8 | 0xFFu;
         if (flags & 0x8000u) {
-            u32 length = (src[0] >> 4) + 3u, back = ((src[0] & 15u) << 8 | src[1]) + 1u;
+            u32 length = (src[0] >> 1) + 2u, back = ((src[0] & 1u) << 8 | src[1]) + 1u;
             for (src += 2; length; length--, n++) out[n] = out[n - back];
         } else {
             out[n++] = *src++;
@@ -258,9 +261,11 @@ static void request_draw(OptionsState *st, u32 draw) {
         for (u32 i = 0; fresh && i < 2; i++) load_cell(TILE_BUTTON + i * CELL_TILES, LABEL_OPTIONS + i);
         return;
     }
-    if (draw == DRAW_CONFIRM) {
+    if (draw == DRAW_CONFIRM || draw == DRAW_VERSION) {
+        u32 text = draw == DRAW_CONFIRM ? LABEL_WARNING_1 : LABEL_VERSION_1;
+        u32 buttons = draw == DRAW_CONFIRM ? LABEL_YES : LABEL_CONTINUE;
         for (u32 i = 0; fresh && i < 14; i++) {
-            load_cell(TILE_WARNING + i * CELL_TILES, i < 12 ? LABEL_WARNING_1 + i : LABEL_YES + i - 12u);
+            load_cell(TILE_WARNING + i * CELL_TILES, i < 12 ? text + i : buttons + i - 12u);
         }
         return;
     }
@@ -315,7 +320,7 @@ static void show_objs(OptionsState *st) {
         }
         return;
     }
-    if (st->draw == DRAW_CONFIRM) {
+    if (st->draw == DRAW_CONFIRM || st->draw == DRAW_VERSION) {
         for (u32 i = 0; i < 14; i++) {
             u32 tile = TILE_WARNING + i * CELL_TILES;
             if (i < 12) {
@@ -424,13 +429,13 @@ static u8 record_checksum(const u8 *r) {
     return sum;
 }
 
-/* Read or write the settings record. Call once per frame until the result is not
- * CARD_PENDING. The next call then starts a new transfer. */
-static u32 transfer_settings(OptionsState *st, CardTransferFn transfer) {
+/* Read or write the save chip. Call once per frame with the same arguments until the
+ * result is not CARD_PENDING. The next call then starts a new transfer. */
+static u32 transfer(OptionsState *st, CardTransferFn function, void *buf, u32 len, u32 offset) {
     u32 status = CARD_ERROR;
     if (st->io == IO_TRANSFER || CARD_LOCK()) {
         st->io = IO_TRANSFER;
-        s32 result = transfer(st->record, sizeof(st->record), SAVE_OFFSET);
+        s32 result = function(buf, len, offset);
         if (result == 0) return CARD_PENDING;
         CARD_UNLOCK();
         if (result > 0) status = CARD_OK;
@@ -448,7 +453,7 @@ static u32 load_settings(OptionsState *st) {
         st->text_speed = SPEED_NORMAL;
         st->skip_off = 1;
     }
-    u32 status = transfer_settings(st, CARD_READ);
+    u32 status = transfer(st, CARD_READ, st->record, sizeof(st->record), SAVE_OFFSET);
     const u8 *r = st->record;
     if (status == CARD_OK && r[0] == 'Q' && r[1] == 'O' && r[2] == 'L' && r[3] == 1 && r[7] == record_checksum(r) &&
         r[4] < SPEED_COUNT) {
@@ -470,7 +475,7 @@ static u32 save_settings(OptionsState *st) {
         r[4] = st->text_speed; r[5] = st->extras_off; r[6] = (u8)(st->unlock_all | (st->skip_off << 1) | (st->autoplay << 2));
         r[7] = record_checksum(r);
     }
-    u32 status = transfer_settings(st, CARD_WRITE);
+    u32 status = transfer(st, CARD_WRITE, st->record, sizeof(st->record), SAVE_OFFSET);
     if (status == CARD_OK) st->changed = 0;
     return status != CARD_PENDING;
 }
@@ -541,31 +546,43 @@ static void update_options_screen(OptionsState *st) {
     }
 }
 
-static void update_warning(OptionsState *st) {
+/* Input of a warning. The answer is the button that was selected in this frame. */
+enum { ANSWER_NONE, ANSWER_LEFT, ANSWER_RIGHT };
+static u32 update_warning(OptionsState *st) {
     u32 keys = KEYS_PRESSED;
-    u32 yes = touch_in_rect(YES_X, CONFIRM_Y, CONFIRM_W, 32) || ((keys & KEY_A) && st->confirm_yes);
-    u32 no = touch_in_rect(NO_X, CONFIRM_Y, CONFIRM_W, 32) || (keys & (KEY_A | KEY_B));
-    if (yes) {
-        st->unlock_all = 1;
-        st->changed = 1;
-        st->screen = SCREEN_OPTIONS;
-        play_se(SE_DECIDE);
-    } else if (no) {
-        st->screen = SCREEN_OPTIONS;
+    if (touch_in_rect(YES_X, CONFIRM_Y, CONFIRM_W, 32) || ((keys & KEY_A) && st->confirm_yes)) return ANSWER_LEFT;
+    if (touch_in_rect(NO_X, CONFIRM_Y, CONFIRM_W, 32) || (keys & (KEY_A | KEY_B))) {
         play_se(SE_CANCEL);
-    } else if (keys & (KEY_LEFT | KEY_RIGHT)) {
+        return ANSWER_RIGHT;
+    }
+    if (keys & (KEY_LEFT | KEY_RIGHT)) {
         st->confirm_yes ^= 1u;
         play_se(SE_CURSOR);
     }
+    return ANSWER_NONE;
+}
+
+static void update_unlock_warning(OptionsState *st) {
+    u32 answer = update_warning(st);
+    if (answer != ANSWER_NONE) st->screen = SCREEN_OPTIONS;
+    if (answer == ANSWER_LEFT) {
+        st->unlock_all = 1;
+        st->changed = 1;
+        play_se(SE_DECIDE);
+    }
+}
+
+static void draw_warning(OptionsState *st, u32 draw) {
+    draw_panel(-4, PANEL_Y, 264, PANEL_H);
+    draw_plate(YES_X, CONFIRM_Y, CONFIRM_W);
+    draw_plate(NO_X, CONFIRM_Y, CONFIRM_W);
+    CURSOR_FRAME((st->confirm_yes ? YES_X : NO_X) + 1, CONFIRM_Y + 1, CONFIRM_W - 2, 30, 1);
+    request_draw(st, draw);
 }
 
 static void draw_options_screen(OptionsState *st) {
     if (st->screen == SCREEN_CONFIRM) {
-        draw_panel(-4, PANEL_Y, 264, PANEL_H);
-        draw_plate(YES_X, CONFIRM_Y, CONFIRM_W);
-        draw_plate(NO_X, CONFIRM_Y, CONFIRM_W);
-        CURSOR_FRAME((st->confirm_yes ? YES_X : NO_X) + 1, CONFIRM_Y + 1, CONFIRM_W - 2, 30, 1);
-        request_draw(st, DRAW_CONFIRM);
+        draw_warning(st, DRAW_CONFIRM);
         return;
     }
     for (s32 row = 0; row < ROW_COUNT; row++) {
@@ -593,6 +610,80 @@ static void draw_opening(OptionsState *st, const MenuButton *opt, u8 *cursor) {
     request_draw(st, DRAW_BUTTON);
 }
 
+#define GET_SLOT() (((u32 (*)(void))GET_SLOT_ADDR)()) /* slot of the current language */
+
+/* Replaces the function that reads this flag of the save header. Without the flag, the
+ * load screen has one button, and it starts the chapter from its beginning. */
+u32 qol_saved_mid_chapter(void) {
+    return !STATE->start_chapter && ((const volatile u8 *)MID_CHAPTER_ADDR)[GET_SLOT()];
+}
+
+/* Read the checksum and the script tag of the save slot. Returns 1 when finished. */
+static u32 save_check_finished(OptionsState *st) {
+    u32 offset = ((const u32 *)SLOT_OFFSETS_ADDR)[GET_SLOT()] + (st->save_word ? SCRIPT_TAG_OFF : 0u);
+    u32 status = transfer(st, CARD_READ, &st->save_words[st->save_word], 4u, offset);
+    if (status == CARD_PENDING) return 0;
+    if (status == CARD_OK && !st->save_word) {
+        st->save_word = 1;
+        return 0;
+    }
+    /* Show the warning after a read error, because the scripts are not known. */
+    st->screen = status == CARD_OK && qol_same_scripts(st->save_words[0], st->save_words[1]) ? SCREEN_TITLE : SCREEN_VERSION;
+    st->confirm_yes = 0;
+    return 1;
+}
+
+static void draw_options_button(OptionsState *st, const MenuButton *opt) {
+    draw_plate(opt->x, opt->y, 160);
+    st->button_y = (u8)opt->y;
+    st->tilt = 0;
+    request_draw(st, DRAW_BUTTON);
+}
+
+/* The title menu with the cursor on Continue, in a frame without the original handler. */
+static void draw_idle_title(OptionsState *st, const MenuButton *buttons) {
+    CURSOR_FRAME(buttons[BTN_CONTINUE].x + 1, buttons[BTN_CONTINUE].y + 1, 158, 30, 1);
+    draw_options_button(st, &buttons[BTN_OPTIONS]);
+}
+
+/*
+ * Continue for a save in the middle of a chapter: compare the scripts, and show a
+ * warning when they are different. Returns 1 when the original handler can start the
+ * game. KEYS_PRESSED then contains the button press that the handler expects.
+ */
+static u32 update_continue(OptionsState *st, MenuButton *buttons) {
+    MenuButton *button = &buttons[BTN_CONTINUE];
+    if (st->screen == SCREEN_CHECK) {
+        if (!save_check_finished(st)) {
+            draw_idle_title(st, buttons);
+            return 0;
+        }
+        if (st->screen == SCREEN_VERSION) {
+            buttons[0].hidden = 1;
+            button->hidden = 1;
+            play_se(SE_DECIDE);
+        }
+    } else {
+        u32 answer = update_warning(st);
+        if (answer != ANSWER_NONE) {
+            st->screen = SCREEN_TITLE;
+            buttons[0].hidden = 0;
+            button->hidden = 0;
+        }
+        if (answer == ANSWER_RIGHT) {
+            draw_idle_title(st, buttons);
+            return 0;
+        }
+        if (answer == ANSWER_LEFT) st->start_chapter = 1;
+    }
+    if (st->screen == SCREEN_VERSION) {
+        draw_warning(st, DRAW_VERSION);
+        return 0;
+    }
+    KEYS_PRESSED = KEY_A;
+    return 1;
+}
+
 /* Replaces the title menu's input state (title_menu_table[2]). */
 void qol_title_input(u8 *work) {
     OptionsState *st = STATE;
@@ -607,7 +698,7 @@ void qol_title_input(u8 *work) {
     if (st->screen == SCREEN_OPTIONS) {
         update_options_screen(st);
     } else if (st->screen == SCREEN_CONFIRM) {
-        update_warning(st);
+        update_unlock_warning(st);
     } else if (st->screen == SCREEN_SAVING && (!st->changed || save_settings(st))) {
         st->screen = SCREEN_TITLE;
         buttons[0].hidden = 0;
@@ -616,6 +707,10 @@ void qol_title_input(u8 *work) {
     if (st->screen == SCREEN_OPENING) {
         draw_opening(st, opt, &work[MENU_INDEX_OFF - 8]);
         if (st->screen == SCREEN_OPENING) return;
+    }
+    if (st->screen == SCREEN_CHECK || st->screen == SCREEN_VERSION) {
+        if (update_continue(st, buttons)) ((void (*)(u8 *))ORIG_TITLE_INPUT)(work);
+        return;
     }
     if (st->screen != SCREEN_TITLE) {
         draw_options_screen(st);
@@ -653,11 +748,18 @@ void qol_title_input(u8 *work) {
         }
     }
 
-    ((void (*)(u8 *))ORIG_TITLE_INPUT)(work); /* also moves the cursor frame */
-    if (menu[2] == 2u) {                      /* still accepting input */
-        draw_plate(opt->x, opt->y, 160);
-        st->button_y = (u8)opt->y;
-        st->tilt = 0;
-        request_draw(st, DRAW_BUTTON);
+    if (last == BTN_CONTINUE && (((KEYS_PRESSED & KEY_A) && MENU_CURSOR == BTN_CONTINUE) ||
+                                 (!(KEYS_PRESSED & KEY_A) && touch_in_rect(opt->x + 8, buttons[last].y, 144, 32)))) {
+        st->start_chapter = 0;
+        if (qol_saved_mid_chapter()) {
+            MENU_CURSOR = BTN_CONTINUE;
+            st->screen = SCREEN_CHECK;
+            st->save_word = 0;
+            update_continue(st, buttons);
+            return;
+        }
     }
+
+    ((void (*)(u8 *))ORIG_TITLE_INPUT)(work); /* also moves the cursor frame */
+    if (menu[2] == 2u) draw_options_button(st, opt); /* still accepting input */
 }

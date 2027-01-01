@@ -26,19 +26,19 @@ ROMS_USA: list[tuple[str, str, str, str]] = [
         "AA1",
         "AGYE",
         "Phoenix Wright - Ace Attorney (USA).nds",
-        "Phoenix Wright - Ace Attorney (USA) (HD Script).nds",
+        "Phoenix Wright - Ace Attorney (USA) (Definitive Edition).nds",
     ),
     (
         "JFA",
         "A2GE",
         "Phoenix Wright - Ace Attorney - Justice for All (USA).nds",
-        "Phoenix Wright - Ace Attorney - Justice for All (USA) (HD Script).nds",
+        "Phoenix Wright - Ace Attorney - Justice for All (USA) (Definitive Edition).nds",
     ),
     (
         "T&T",
         "YG3E",
         "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA).nds",
-        "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA) (HD Script).nds",
+        "Phoenix Wright - Ace Attorney - Trials and Tribulations (USA) (Definitive Edition).nds",
     ),
 ]
 
@@ -129,8 +129,10 @@ def _make_game(entry: tuple[str, str, str, str]) -> list[str]:
 def main() -> int:
     PATCH_DIR.mkdir(parents=True, exist_ok=True)
     readme_lines = [
-        "Phoenix Wright: Ace Attorney DS (USA) - HD Trilogy Script + QoL Patches",
+        "Ace Attorney DS: Definitive Edition 1.0 (USA)",
         "========================================================================",
+        "",
+        "You need only a US ROM and its patch. The HD Trilogy is not required.",
         "",
         "These patches port the revised English dialogue scripts from the PC HD Trilogy",
         "into the North American Nintendo DS ROMs and add the following QoL updates:",
@@ -152,9 +154,10 @@ def main() -> int:
         "- Settings are kept in an unused part of the save file.",
         "",
         "Save files:",
-        "- Do not load a save that was made in the middle of a chapter with the original",
-        "  ROM or with another version of the patch. The game can freeze or skip text.",
-        "  Before you change the ROM, save at the end of a chapter.",
+        "- Before you change the ROM, save at the end of a chapter.",
+        "- If a save was made in the middle of a chapter with the original ROM, or with a",
+        "  version of the patch that has different text, a warning is shown when you select",
+        "  Continue. If you continue, the chapter starts from the beginning.",
         "",
         "Patch formats:",
         "- .xdelta (RFC 3284 VCDIFF with Adler-32 checksums): Delta Patcher, xdelta3,",

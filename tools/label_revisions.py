@@ -54,7 +54,7 @@ REVISIONS: dict[str, dict[str, dict]] = {
             146: ["Only the assigned detective's", "prints can unlock it. Indicator", "lamp lights up when it's open."],
             147: ["Tagged evidence from the", "SL-9 Incident. Extremely thin", "rubber glove."],
             151: ["Evidence from a past case of", "Edgeworth's. Brought back to", "his office at Gant's request."],  # fix
-            155: ["Evidence transfer request.", "Submitted by Det. Goodman.", "Touch Check for details."],  # fix
+            155: ["Evidence transferal request.", "Submitted by Det. Goodman.", "Touch Check for details."],  # fix
             157: ["Files for the \"Joe Darke", "Killings,\" solved 2 years ago.", "Touch Check for details."],
             163: ["List of evidence in the SL-9", "Incident. Was ripped in half,", "so this part is all I've got."],
             164: ["List of evidence in the SL-9", "Incident. Half of this list", "was found in Gant's desk."],

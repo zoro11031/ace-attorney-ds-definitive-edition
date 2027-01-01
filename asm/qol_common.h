@@ -94,6 +94,10 @@ static inline int touch_in_rect(int x, int y, int w, int h) {
  * without quitting check this. The other options do not depend on it. */
 u32 qol_extras_on(void);
 
+/* 1 when a save slot has the tag of these scripts, in qol_save.c. Arguments: the
+ * first word of the slot and the word at SCRIPT_TAG_OFF. */
+u32 qol_same_scripts(u32 checksum, u32 tag);
+
 /* Optional per-frame feature hooks, called from qol_vblank() when defined. */
 void hotspot_vblank(void) __attribute__((weak));
 void backlog_vblank(void) __attribute__((weak));

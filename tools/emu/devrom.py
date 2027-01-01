@@ -19,9 +19,10 @@ import nds  # noqa: E402
 def build(code: str, out: str | Path) -> Path:
     spec = arm9_patch.SPECS[code]
     src = ROOT / spec.rom_path
-    built = (ROOT / "output" / "usa" / f"{src.stem} (HD Script).nds").read_bytes()
+    built = (ROOT / "output" / "usa" / f"{src.stem} (Definitive Edition).nds").read_bytes()
     files = {name: nds.read_file(built, name) for name in ("mes_all.bin", "data.bin")}
     arm9, _ = arm9_patch.patch_arm9(nds.read_arm9(src), code)
+    arm9 = arm9_patch.set_script_id(arm9, files["mes_all.bin"])
     arm9_patch.repack_rom_extended_arm9(src, out, files, arm9)
     return Path(out)
 

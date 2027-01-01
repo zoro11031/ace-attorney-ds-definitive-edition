@@ -119,7 +119,7 @@ The title menu has its own state table: init, fade-in, input, then the exit stat
 - The table at `AGYE 0x020BBBC4`, `A2GE 0x02099834`, and `YG3E 0x020B1CF0` belongs to a different menu. It does not run while New Game is displayed.
 - `DrawQuad` accepts `-1` for the size and source fields to use the full image. Images 75, 76, and 77 are the New Game text, left cap, and right cap.
 
-`asm/qol_options.c` replaces `table[2]`. It adds the Options button as the third entry and draws the Options screen with the game's button plate, arrows (`epi_sel0`, `epi_sel1`), and Back tab. `tools/arm9_patch.py` copies the arrow and tab pixels from the source ROM. `tools/render_labels.py` generates the text labels as LZ10 data. The BIOS decompressor cannot read ITCM, so `label_cell()` unpacks them. This takes longer than one VBlank, so `request_draw()` draws the tiles into an image of OBJ VRAM in main RAM. `show_objs()` copies the image in the next VBlank. The image is in the VRAM buffer of the backlog, which is not in use on the title screen.
+`asm/qol_options.c` replaces `table[2]`. It adds the Options button as the third entry and draws the Options screen with the game's button plate, arrows (`epi_sel0`, `epi_sel1`), and Back tab. `tools/arm9_patch.py` copies the arrow and tab pixels from the source ROM. `tools/render_labels.py` generates the text labels as compressed data, and `label_cell()` unpacks them. The format is similar to LZ10 with longer matches. It is 20% smaller for the labels. This takes longer than one VBlank, so `request_draw()` draws the tiles into an image of OBJ VRAM in main RAM. `show_objs()` copies the image in the next VBlank. The image is in the VRAM buffer of the backlog, which is not in use on the title screen.
 
 | Option | Values | Default |
 | --- | --- | --- |
@@ -223,6 +223,26 @@ Saves at the end of a chapter use state 5 and do not change.
 The prompt text is in the system script in `mes_all.bin` (entry 73 in `AGYE`, 45 in `A2GE`, 85 in `YG3E`): message 1 was "Save game and suspend play?", and message 6, shown after the save, was "Suspending game." `SYSTEM_MESSAGES` in `tools/build_usa_roms.py` changes them to "Save your game?" and "Game saved.", which are correct for both settings.
 
 Message 4 is shown when the game starts with B and R held. It was "Erase all data and restore default settings?" and is now "Erase all save data?", because the settings record at `0x70` is not erased.
+
+### 5d. Saves from a different version
+
+A save in the middle of a chapter contains positions in the scripts. It is valid only with the scripts that it was made with. Continue compares the scripts first and shows a warning when they are different. In the warning, "Continue" starts the chapter from its beginning, and "Cancel" returns to the title menu. This does not depend on the Quality of Life option. Saves at the end of a chapter have no warning, because the load screen only uses the chapter number from them.
+
+- **Script ID:** `script_id()` in `tools/arm9_patch.py` is the start of the SHA-256 hash of `mes_all.bin`, and never 0. `set_script_id()` writes it after the mark `QSID` in the ITCM code. `repack_rom_extended_arm9()` stops if the ID does not match the scripts.
+- **Tag:** The games write a slot of 0x5588 (`AGYE`), 0x56C8 (`A2GE`), or 0x59F0 (`YG3E`) bytes. The word at the tag offset is part of it, but the games do not fill or read it, except for the checksum. `qol_save_checksum()` writes a tag there, a mix of the script ID and the checksum of the slot without the tag, and adds it to the checksum. The tag and the save are one write, so they cannot be from different saves. An original ROM or an older build can write an old tag again, but the checksum is then different, so the tag does not match.
+- **Check:** `qol_title_input()` reads the first word of the slot and the tag when Continue is pressed. The warning is also shown after a read error.
+- **Start of the chapter:** The save header has a flag for a save in the middle of a chapter. `qol_saved_mid_chapter()` replaces the function that reads it, and returns 0 after "Continue" in the warning. The load screen then has one button, "From chapter start.", as for a save at the end of a chapter. The header in RAM and the save on the card do not change.
+
+| | `AGYE` | `A2GE` | `YG3E` |
+| --- | --- | --- | --- |
+| Slot buffer in RAM | `0x022735FC` | `0x02254ED4` | `0x0225E5A8` |
+| Tag offset | `+0x3F2C` | `+0x405C` | `+0x4384` |
+| Slot offsets on the card | `0x020AAAB0` | `0x0208C2F4` | `0x020A1E28` |
+| Current slot function | `0x020287D0` | `0x02029314` | `0x02025D7C` |
+| Middle-of-chapter flags | `0x022735FA` | `0x02254ED2` | `0x0225E5A0` |
+| Function that reads the flag | `0x02028798` | `0x020292DC` | `0x02025DC0` |
+| Checksum function | `0x0202829C` | `0x02028CE0` | `0x0202634C` |
+| Checksum call when saving | `0x020285BC` | `0x02029024` | `0x02026098` |
 
 ---
 
