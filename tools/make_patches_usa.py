@@ -129,7 +129,7 @@ def _make_game(entry: tuple[str, str, str, str]) -> list[str]:
 def main() -> int:
     PATCH_DIR.mkdir(parents=True, exist_ok=True)
     readme_lines = [
-        "Ace Attorney DS: Definitive Edition 1.0 (USA)",
+        "Ace Attorney DS: Definitive Edition 1.0.1 (USA)",
         "========================================================================",
         "",
         "You need only a US ROM and its patch. The HD Trilogy is not required.",

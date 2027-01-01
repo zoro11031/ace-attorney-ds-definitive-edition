@@ -95,7 +95,7 @@ Two kinds of text always use the original speed:
 
 C code expects `sp` to be a multiple of 8. In `AGYE`, `sp` is 4 bytes off this alignment in the main loop, so the stubs in `asm/qol_hooks.S` align it before they call C code.
 
-**Autoplay:** Opcodes `0x02`, `0x0A`, and `0x2D` share the handler that waits for a button at the end of a box. Their entries in the opcode table point to `qol_page_wait()`. After 90 frames it sets flag `0x4000`, which the game uses for a touch on the arrow button. Choices (`0x08`, `0x09`) and cross-examination statements use other opcodes and still wait for the player.
+**Autoplay:** Opcodes `0x02`, `0x0A`, and `0x2D` share the handler that waits for a button at the end of a box. Their entries in the opcode table point to `qol_page_wait()`. After 90 frames it sets flag `0x4000`, which the game uses for a touch on the arrow button. The 90 frames start again when the same box is shown again and when the Court Record closes. Choices (`0x08`, `0x09`) and cross-examination statements use other opcodes and still wait for the player.
 
 ### 3b. Title Menu and Options Screen
 

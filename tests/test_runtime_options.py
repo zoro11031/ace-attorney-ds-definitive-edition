@@ -201,6 +201,24 @@ for _ in range(40):
     if frames(200, spec.page_wait_addr): break
 check((pages(300), pages(300, "B")), (0, 0))  # unread text waits, and Read does not skip it
 ds.write(base + 6, bytes([1])); assert pages(900) > 1, "Autoplay did not advance"
+# The same box twice in a row: it waits the full time again.
+script = qol_hotspot.GAMES[code][5] + 0x0C
+def until_box():
+    for _ in range(900):
+        if frames(1, spec.page_wait_addr): return ds.u32(script)
+    raise AssertionError("no text box waited for a button")
+box = until_box()
+def stays():
+    for n in range(300):
+        if ds.u32(script) != box: return n
+        ds.run(1)
+stays(); ds.write(script, box.to_bytes(4, "little")); again = stays(); assert 80 < again < 100, again
+# Closing the Court Record starts the wait again. The second game has a choice before the first
+# box that lets the player open it.
+if code != "A2GE":
+    ds.write(script, box.to_bytes(4, "little")); ds.run(20); ds.press("R", after=200)
+    check(ds.u8(spec.g_main_addr + 8), 7)
+    ds.press("B", after=0); again = stays(); assert 80 < again < 150, again
 start()
 assert any(pages(300, "B") > 1 for _ in range(20)), "B did not skip unread text"
 

@@ -1,6 +1,6 @@
 # Release text
 
-Description for the Romhack.ing page of version 1.0.
+Description for the Romhack.ing page of version 1.0.1.
 
 This puts the HD Trilogy's revised script into the original DS versions of Phoenix Wright: Ace Attorney, Justice for All, and Trials and Tribulations. The DS art, music, and dual-screen layout stay as they were.
 

@@ -30,6 +30,7 @@ typedef struct {
     u32 save_words[2]; /* checksum and script tag of the save slot */
     u8 save_word;     /* the one that is read */
     u8 start_chapter; /* 1 = Continue starts the chapter from its beginning */
+    u8 auto_record;   /* 1 = the Court Record was open in the last frame of the wait */
 } OptionsState;
 
 #define STATE ((OptionsState *)QOL_STATE_ADDR)
@@ -368,8 +369,10 @@ u32 qol_page_wait(u8 *msg) {
     volatile u32 *flags = (volatile u32 *)msg;
     const u16 *const volatile *cur = (const u16 *const volatile *)(msg + MSG_CUR);
     const u16 *box = *cur;
-    if (st->auto_box != box) {
+    u8 record = G_MAIN_U8(8) == 7u; /* Court Record. Start again when it closes. */
+    if (st->auto_box != box || st->auto_record != record) {
         st->auto_box = box;
+        st->auto_record = record;
         st->auto_wait = 0;
     }
     u32 advance = st->autoplay && ++st->auto_wait >= AUTOPLAY_WAIT;
@@ -378,7 +381,8 @@ u32 qol_page_wait(u8 *msg) {
         *flags |= MSG_FLAG_ADVANCE;
     }
     u32 result = ((u32 (*)(u8 *))ORIG_PAGE_WAIT_ADDR)(msg);
-    if (advance && *cur == box) *flags &= ~MSG_FLAG_ADVANCE; /* not accepted, for example in a menu */
+    if (*cur != box) st->auto_box = 0; /* the same box can be shown again, and waits again */
+    else if (advance) *flags &= ~MSG_FLAG_ADVANCE; /* not accepted, for example in a menu */
     return result;
 }
 
